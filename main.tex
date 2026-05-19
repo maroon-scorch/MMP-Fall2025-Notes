@@ -1,0 +1,2926 @@
+\documentclass{article}
+\input{setup.tex}
+
+\usepackage{datetime2}
+\usepackage{quiver}
+\usepackage{soul}
+\usepackage{CJKutf8}
+\usepackage{hologo}
+
+\renewcommand*\contentsname{Table of Content}
+
+\title{The Minimal Model Program Learning Seminar Notes}
+\author{Notes taken by Mattie Ji}
+\date{Fall 2025}
+\setlength\parindent{0pt}
+
+\begin{document}
+\maketitle
+
+These notes are about a learning seminar on the minimal model program at the University of Notre Dame in the Fall 2025 semester, organized by Emma Dooley and sponsored by Eric Riedl. The primary reference follows \cite{Matsuki2002}. The notes are taken by Mattie Ji. Emma Dooley graciously supplied the notes for Meeting November 14th, 2025 and December 5th, 2025, for which Mattie Ji transcribed to \hologo{LaTeX} here.
+
+\tableofcontents
+
+\newpage
+\section{Meeting August 29th, 2025 - Organizational Meeting}
+
+The main goal of this seminar is to cover much of the textbook \cite{Matsuki2002}.\\
+
+The \textbf{tentative} plan of the topics is as follows. The first few weeks will be focused on surfaces, and the ones after are about higher dimensional varieties. It may be best for this type of seminar to be an overview of the contents in the book as opposed to focusing too much on specific details.\\
+
+\textbf{Pre-Requisites:} Schemes and Cohomology (ie. Hartshorne Chapter 2 and 3 \cite{Hartshorne}), Birational Morphisms and Blow-Ups (the book actually defines this), some knowledge of complex geometry is good (ie. Griffiths-Harris) but is not needed.\\
+
+The first couple of weeks surrounding surfaces are organized as follows.
+\begin{enumerate}
+    \item 09/05 - Introduction to the Minimal Model Program (by \textbf{Eric Riedl}).
+    \item 09/12 - Castelnuovo's contractibility and surfaces $S$ with $K_S$ not Nef (by \textbf{Noa}).
+    \item 09/19 - Basic Properties I (Mori Fibre and minimal model) (by \textbf{Emma}).
+    \item 09/26 - Basic Properties II (Minimal models and canonical models) (by \textbf{Mattie}).
+    \item 10/03 - Enriques classification and birational relations in $\dim = 2$ (by \textbf{Chase}). 
+    \item 10/10 - Logarithmic Category (by \textbf{Jaziel}).
+\end{enumerate}
+
+The next batch is organized as follows, focusing on the minimal model program in dimensions $\geq 3$.
+\begin{enumerate}
+\setcounter{enumi}{6}
+    \item 10/31 - Minimal Model Programs in $\dim \geq 3$ and Basic Properties I (by \textbf{Emma}).
+    \item 11/07 - Basic Properties II and Birational Relations (and Mori Variations) (by \textbf{Emma}).
+    \item 11/14 - Singularities (by \textbf{Fuxiang})
+    \item 11/21 - Cone Theorem Part I (by \textbf{Emma})
+    \item 12/05 - Cone Theorem Part II (by \textbf{Emma})
+    \item 12/12 - How (we hope) $K_X$ controls rational curves? (using the perspective of the MMP) (by \textbf{Jaziel})
+\end{enumerate}
+
+\newpage
+\section{Lecture September 5th (by Eric Riedl)}
+
+\textbf{Title:} Introduction to the Minimal Model Program (MMP)\\
+
+The minimal model program (MMP) is done over lots of generalities. For our purposes, we will stick with the set-up of \textbf{projective varieties over the complex numbers}.
+
+\subsection{Introduction to the Minimal Model Program}
+\begin{definition}
+    We say $X$ is \textbf{birational} to $X'$ if there exists non-empty (Zariski) open sets $U \subseteq X$ and $V \subseteq X'$ such that $U$ is isomorphic to $V$.
+\end{definition}
+
+\begin{remark}
+    In the case when $X$ and $X'$ are both irreducible (which is ofthen in the definition of varieties), irreducible open non-empty sets are dense. In this sense, the notion of \textbf{birational isomorphism} is some measure of similarity.
+\end{remark}
+
+The principal \textbf{goal} of birational geometry is to \ul[understand which varieties are birational to each other or not].\\
+
+A central challenge in the field is the following situation.
+\begin{question}
+    Suppose we take a variety $X$ and keep blowing it up, we would get more and more complicated varieties, but they are all birational to each other! So there seem to be a lot of complicated varieties in the birational class.
+\end{question}
+
+The central \textbf{strategy} of the minimal model program is to:
+\begin{enumerate}
+    \item For each variety $X$, find a \textbf{simple variety} birational to $X$. This simple variety is called a \textbf{minimal model}.
+    \item Understand when two minimal models are birational or not.
+\end{enumerate}
+For the majority of this seminar, we would focus on the first bullet of the strategy.\\
+
+To give some feel about minimal models, let us do some examples. Let us first start with \textbf{curves}. For curves, birationality is not that interesting of a question. Indeed, we have the following result.
+
+\begin{theorem}
+    For two curves $C, C'$, two smooth curves are birational if and only if they are isomorphic.
+\end{theorem}
+
+The high-level reason why is because a birational map between normal varieties typically has co-dimension $2$, so for curves it can always be defined over the entire locus.\\
+
+Let us now focus on \textbf{surfaces}. For surfaces, it turns out that the blow-up challenge is the main challenge. Recall that for a point $p \in S$ on a surface $S$, the process of blowing up at $p$ produces a variety $X = \operatorname{Bl}_p S$ where we replace $p$ with an \textbf{exceptional divisor} $E$.\\
+
+\tikzset{every picture/.style={line width=0.75pt}} %set default line width to 0.75pt        
+Pictorially, we have that:
+\[
+\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,300); %set diagram left start at 0, and has height of 300
+
+%Shape: Rectangle [id:dp7059009087262903] 
+\draw   (335,123) -- (474,123) -- (474,201.1) -- (335,201.1) -- cycle ;
+%Shape: Rectangle [id:dp9099868844372189] 
+\draw   (68,123) -- (207,123) -- (207,201.1) -- (68,201.1) -- cycle ;
+%Curve Lines [id:da001705602113388216] 
+\draw    (220,157) .. controls (259.6,127.3) and (279.6,185.81) .. (318.81,157.87) ;
+\draw [shift={(320,157)}, rotate = 143.13] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Shape: Circle [id:dp8346613826207238] 
+\draw  [fill={rgb, 255:red, 0; green, 0; blue, 0 }  ,fill opacity=1 ] (366,172.1) .. controls (366,173.2) and (365.1,174.1) .. (364,174.1) .. controls (362.9,174.1) and (362,173.2) .. (362,172.1) .. controls (362,171) and (362.9,170.1) .. (364,170.1) .. controls (365.1,170.1) and (366,171) .. (366,172.1) -- cycle ;
+%Straight Lines [id:da7229491370186124] 
+\draw [line width=1.5]    (103,138.1) -- (103,190.1) ;
+
+% Text Node
+\draw (267,126.4) node [anchor=north west][inner sep=0.75pt]    {$\pi $};
+% Text Node
+\draw (371,166.4) node [anchor=north west][inner sep=0.75pt]    {$p$};
+% Text Node
+\draw (110,178.4) node [anchor=north west][inner sep=0.75pt]    {$E$};
+% Text Node
+\draw (139,213.4) node [anchor=north west][inner sep=0.75pt]    {$X\ =\ \operatorname{Bl_{p}( S)}$};
+% Text Node
+\draw (408,210.4) node [anchor=north west][inner sep=0.75pt]    {$S$};
+
+
+\end{tikzpicture}
+
+\]
+Recall that $E^2 = -1$. Since $E$ is smooth, we have an equivalence over $\Cbb$ of $E \cong \Pbb^1$. Furthermore, we recall that the canonical divisor of $X$ is $K_X = \pi^* K_S + E$, and hence
+\[K_X \cdot E = (\pi^* K_S + E) \cdot E = 0 - 1 = -1.\]
+
+The main theorem here is:
+\begin{theorem}[Castelnuovo's Criterion]
+    Let $X$ be a smooth projective surface and $E \subseteq X$ be a smooth rational curve such that $E^2 = -1$. Then $X$ is the blow-up of a smooth $Y$ with exceptional divisor being $E$
+\end{theorem}
+
+Thus, to find a minimal model, it suffices for us to blow-down on exceptional (-1)-curves until we cannot find it anymore. This process has to be finite because the Picard rank has to decrease when we blow-down.
+
+\begin{definition}
+    A $(-1)$-curve is a smooth rational curve $E$ such that $E^2 = -1$.
+\end{definition}
+
+\begin{remark}
+    $(-1)$-curves all have $K_X \cdot E = -1 < 0$.
+\end{remark}
+
+The ultimate goal of a minimal model is to reach the case \ul{when $K_X$ is ample}. This is a very desirable condition because (powers of )$K_X$ would give embeddings! It turns out this is one of the ways people construct moduli spaces and $M_g$'s.\\
+
+This is in general quite hard - it is related to something called the \textbf{Abundance Conjecture}. For our purposes though, we could settle for the case where $K_X$ is \textbf{nef}.
+\begin{definition}
+    A curve is nef if it pairs with effective curves non-negatively.
+\end{definition}
+
+In order to get there, we need to ``get rid of curves" with $K_X \cdot C < 0$, because otherwise the setting would not be nef.
+\begin{question}
+    What do these curves look like?
+\end{question}
+
+The first question to ask is - what does the space of curves look like on a variety.
+\begin{definition}
+    We define $N_1(X)$ as the collection of all possible cohomology classes of curves, modulo numerical equivalence. The \textbf{cone of effective curves} is $\operatorname{NE}(X)$ (the collection of effective curves).
+\end{definition}
+
+The Cone Theorem gives a good criterion for when the effective curves pair non-negatively.
+\begin{theorem}
+    Suppose $X$ is smooth and projective, then $\overline{NE}(X)$ is equal to $\overline{NE}(X)_{K_X \geq 0} + \sum_{i} \Rbb^{\geq 0}[C_i]$, where the $C_i$'s are rational curves with anti-canonical degree between $0$ and $\dim X + 1$, that is
+    \[0 < -K_X \cdot C_i \leq \dim X + 1.\]
+    (Here the sum over $i$ is a countable sum)\\
+    
+    Furthermore, for all $H$ ample, $\epsilon > 0$, there is only finitely many $C_i$'s such that $(K_X + \epsilon H) \cdot c_i < 0$.\\
+
+    Concepturally, see the following picture:
+    \[
+\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,300); %set diagram left start at 0, and has height of 300
+
+%Straight Lines [id:da7215972650694096] 
+\draw    (80,113) -- (238,96.1) ;
+%Straight Lines [id:da2334759107732559] 
+\draw    (105,111) -- (150,228.1) ;
+%Straight Lines [id:da3078232578440001] 
+\draw    (220,99.1) -- (150,228.1) ;
+%Straight Lines [id:da004553066969725017] 
+\draw    (105,111) -- (153,152.1) ;
+%Straight Lines [id:da8894820651242651] 
+\draw    (153,152.1) -- (150,228.1) ;
+%Straight Lines [id:da31752977512519465] 
+\draw    (220,99.1) -- (153,152.1) ;
+%Shape: Arc [id:dp17954813252235025] 
+\draw  [draw opacity=0] (105,111) .. controls (98.02,105.69) and (93.95,99.25) .. (93.98,92.33) .. controls (94.06,74.29) and (122.01,59.8) .. (156.4,59.96) .. controls (190.79,60.13) and (218.6,74.88) .. (218.52,92.91) .. controls (218.51,93.9) and (218.42,94.87) .. (218.26,95.84) -- (156.25,92.62) -- cycle ; \draw   (105,111) .. controls (98.02,105.69) and (93.95,99.25) .. (93.98,92.33) .. controls (94.06,74.29) and (122.01,59.8) .. (156.4,59.96) .. controls (190.79,60.13) and (218.6,74.88) .. (218.52,92.91) .. controls (218.51,93.9) and (218.42,94.87) .. (218.26,95.84) ;  
+%Straight Lines [id:da298716919160674] 
+\draw  [dash pattern={on 4.5pt off 4.5pt}]  (80,113) -- (87,240.1) ;
+%Straight Lines [id:da8516075490613415] 
+\draw  [dash pattern={on 4.5pt off 4.5pt}]  (238,96.1) -- (245,223.2) ;
+%Straight Lines [id:da6043357682780593] 
+\draw  [dash pattern={on 4.5pt off 4.5pt}]  (87,240.1) -- (245,223.2) ;
+
+% Text Node
+\draw (259,83.4) node [anchor=north west][inner sep=0.75pt]    {$K_{X} \ \cdot C\ =\ 0$};
+% Text Node
+\draw (154.31,214.95) node [anchor=north west][inner sep=0.75pt]  [font=\small,rotate=-328.22,xslant=0.12] [align=left] {extremal rays};
+
+
+\end{tikzpicture}
+\]
+\end{theorem}
+
+\begin{remark}
+    To give a more conceptual explanation, consider a circular cone:
+    \[\]
+\end{remark}
+
+Thus, to make $K_X$ nef, we need to get rid of the $K_X$-negative extremal rays!\\
+
+To do this, it leads to the definition of \textbf{contractions}.
+\begin{definition}
+    Let $X$ be projective and $R \subseteq \overline{NE}(X)$ an extremal ray. We say that a map $c_R: X \to Y$ is a \textbf{contraction} of $R$ if:
+    \begin{itemize}
+        \item (a) For $C$ an irreducible curve, $[C] \in R$ if and only if $c_R(C)$ is a point.
+        \item (b) $(c_R)_* \mathcal{O}_X = \mathcal{O}_Y$ (the geometric interpretation here is that the fibers are connected).
+    \end{itemize}
+\end{definition}
+
+\begin{remark}
+    If $c_R$ exists, it is uniquely determined by $R$.
+\end{remark}
+
+The (naive) MMP strategy is as follows:
+\begin{itemize}
+    \item We start contracting extremal rays until $K_X$ is nef.
+    \item What are the possibilities from a contraction?
+    \begin{enumerate}
+        \item Possibility 1: The map $c_R: X \to Y$ has $\dim Y < \dim X$ (in this case, we call this a \textbf{fiber type contraction}).
+        \item Possibility 2 (``the Blow-up case"): The map $c_R: X \to Y$ has $\dim X = \dim Y$. In this case, we have an exceptional locus $\operatorname{Exc}(c_R)$, and $\operatorname{Exc}(c_R)$ has codimension $1$. This is called a \textbf{divisorial contraction}. (Blow-ups are examples here)
+        \item Possibility 3: The map $c_R: X \to Y$ has $\dim X = \dim Y$ and the dimension of the exceptional locus $\operatorname{Exc}(c_R)$ is $\leq \dim X - 2$. This is called a \textbf{small contradiction}.
+    \end{enumerate}
+\end{itemize}
+
+Note that small contractions never happen on surfaces! This is because we simply cannot only contract 0-dimensional loci. In the case of surfaces:
+\begin{enumerate}
+    \item The \textbf{divisorial contractions} are $\operatorname{Bl}_p S \to S$.
+    \item Let $C$ be a higher genus curve and $S = C \times \Pbb^1$. Pictorially we consider the map $\pi: C \times \Pbb^1 \to C$ (a fiber contraction)
+\[
+\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,300); %set diagram left start at 0, and has height of 300
+
+%Curve Lines [id:da4533657400076856] 
+\draw    (151,220) .. controls (191,190) and (211,250) .. (251,220) ;
+%Curve Lines [id:da4749571835206655] 
+\draw    (133,94) .. controls (173,64) and (193,124) .. (233,94) ;
+%Curve Lines [id:da36642785742690653] 
+\draw    (138,135) .. controls (178,105) and (198,165) .. (238,135) ;
+%Straight Lines [id:da02545171830691506] 
+\draw    (133,94) -- (138,135) ;
+%Straight Lines [id:da36035311443535134] 
+\draw    (233,94) -- (238,135) ;
+%Straight Lines [id:da06958116797144676] 
+\draw    (179,145.1) -- (178.04,200) ;
+\draw [shift={(178,202)}, rotate = 271.01] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Straight Lines [id:da475477185497007] 
+\draw [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,draw opacity=1 ]   (167,87) -- (172,128) ;
+
+% Text Node
+\draw (269,214.4) node [anchor=north west][inner sep=0.75pt]    {$C$};
+% Text Node
+\draw (263,120.4) node [anchor=north west][inner sep=0.75pt]    {$C\ \times \ \mathbb{P}^{1}$};
+% Text Node
+\draw (183,166.4) node [anchor=north west][inner sep=0.75pt]    {$\pi_1$};
+% Text Node
+\draw (175,102.4) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,opacity=1 ]  {$f$};
+
+
+\end{tikzpicture}
+\]
+In this case, we have that $K_S = \pi_1^* K_C + \pi_2^* K_{\Pbb^1}$, which tells us that $K_S \cdot f < 0$. Because this is not nef, we would like to contract it.
+\end{enumerate}
+
+Beyond the surface case, there are many problems with small contractions. In general, \ul{The image of a small contradiction is (horribly) singular.}\\
+
+\textbf{The Solution} is to typically consider 
+% https://q.uiver.app/#q=WzAsMyxbMCwwLCJYIl0sWzIsMCwiWF4rIl0sWzEsMSwiWSJdLFswLDJdLFswLDEsIiIsMix7InN0eWxlIjp7ImJvZHkiOnsibmFtZSI6ImRhc2hlZCJ9fX1dLFsxLDJdXQ==
+\[\begin{tikzcd}
+	X && {X^+} \\
+	& Y
+	\arrow[dashed, from=1-1, to=1-3]
+	\arrow[from=1-1, to=2-2]
+	\arrow[from=1-3, to=2-2]
+\end{tikzcd}\]
+where the maps $X \to Y$ and $X^+ \to Y$ are both small contractions. The goal to find a suitable new variety $X^+$ here (with a smaller singularity) such that contracting the extrremal ray of $X^+$ is $K_{X^+} \cdot C \geq 0$.
+
+\begin{definition}
+    This solution described above is called a \textbf{flip}.
+\end{definition}
+
+Finally,we want to talk about \textbf{singularities}. Often times, doing MMP procedures to a smooth variety would land us with \textbf{singular varieties}. We would like it to not be too singular (note that we can always without loss take this to be normal though, by normalization, but normal does not imply smooth).\\
+
+There are two categories that are most common:
+\begin{enumerate}
+    \item Some power of $K_X$ is a line bundle. In general, a \textbf{$\Qbb$-Cartier} divisor is a Weil divisor such that some power of it is Cartier. $X$ is $\Qbb$-factorial if every Weil divisor is $\Qbb$-Cartier.
+    \item Singularities are not too extreme on differential forms. There are four types that come up often - terminal, canonical, KLT, and log-canonical.
+\end{enumerate}
+
+\begin{remark}
+    What does the canonical $K_X$ even mean in the singular case? Here, we define it as $\bigwedge^{\dim X} \Omega_X$ where $\Omega_X$ is the cotangent sheaf. This may or may not be a line bundle. To actually give an example:
+    \begin{example}
+        Let $X$ be a quadric cone in $\Pbb^3$, and consider the lines
+        \[\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,300); %set diagram left start at 0, and has height of 300
+
+%Straight Lines [id:da5498300626455173] 
+\draw [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,draw opacity=1 ][line width=2.25]    (157,87) -- (241,181.1) ;
+%Straight Lines [id:da6481846287616229] 
+\draw [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,draw opacity=1 ][line width=2.25]    (144.5,177.05) -- (232,83.1) ;
+%Shape: Ellipse [id:dp9659295833076043] 
+\draw   (151,75) .. controls (151,63.95) and (169.36,55) .. (192,55) .. controls (214.64,55) and (233,63.95) .. (233,75) .. controls (233,86.05) and (214.64,95) .. (192,95) .. controls (169.36,95) and (151,86.05) .. (151,75) -- cycle ;
+%Shape: Ellipse [id:dp7170173452110429] 
+\draw   (146,182) .. controls (146,170.95) and (167.27,162) .. (193.5,162) .. controls (219.73,162) and (241,170.95) .. (241,182) .. controls (241,193.05) and (219.73,202) .. (193.5,202) .. controls (167.27,202) and (146,193.05) .. (146,182) -- cycle ;
+\end{tikzpicture}
+\]
+This is a divisor sure, but it does not give a line bundle.
+    \end{example}
+\end{remark}
+
+To cap this off, we summarize:
+\begin{enumerate}
+    \item We start with some $X$ and we want to find some $X'$ with birational isomorphism $X \dashrightarrow X'$. 
+    \item We also want a map $X' \dashrightarrow Y$ such that the fibers have all curves pair negatively with $K_{X'}$, and $K_Y$ is nef.
+    \item Then the dream is to find a map $Y \dashrightarrow Z$ such that all the fibers have all curves pair as $K_Y \cdot C = 0$, and $K_Z$ is ample.
+\end{enumerate}
+
+\newpage
+\section{Lecture September 12th (by Noa Hunter)}\label{sec::lec_2}
+
+Today we will be talking about \textbf{Castelnuovo's contractibility criterion}. Our goal in this talk is as follows:
+\begin{enumerate}
+    \item Basic background before the main theorem of this talk.
+    \item Then we will state Castelnuovo's contractibility criterion.
+    \item Then we will talk about the case where $K_S$ is not nef and extremal contractions.
+\end{enumerate}
+
+\subsection{Background to the Contractibility Criterion}
+
+Let us first talk about \textbf{blow-ups}.     Let $T$ be a surface and $p \in T$. The idea of a \textbf{blow-up} is to replace the point by a copy of $\Pbb^1$:
+\[
+\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,300); %set diagram left start at 0, and has height of 300
+
+%Shape: Rectangle [id:dp7059009087262903] 
+\draw   (335,123) -- (474,123) -- (474,201.1) -- (335,201.1) -- cycle ;
+%Shape: Rectangle [id:dp9099868844372189] 
+\draw   (68,123) -- (207,123) -- (207,201.1) -- (68,201.1) -- cycle ;
+%Curve Lines [id:da001705602113388216] 
+\draw    (220,157) .. controls (259.6,127.3) and (279.6,185.81) .. (318.81,157.87) ;
+\draw [shift={(320,157)}, rotate = 143.13] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Shape: Circle [id:dp8346613826207238] 
+\draw  [fill={rgb, 255:red, 0; green, 0; blue, 0 }  ,fill opacity=1 ] (366,172.1) .. controls (366,173.2) and (365.1,174.1) .. (364,174.1) .. controls (362.9,174.1) and (362,173.2) .. (362,172.1) .. controls (362,171) and (362.9,170.1) .. (364,170.1) .. controls (365.1,170.1) and (366,171) .. (366,172.1) -- cycle ;
+%Straight Lines [id:da7229491370186124] 
+\draw [line width=1.5]    (103,138.1) -- (103,190.1) ;
+
+% Text Node
+\draw (267,126.4) node [anchor=north west][inner sep=0.75pt]    {$\pi $};
+% Text Node
+\draw (371,166.4) node [anchor=north west][inner sep=0.75pt]    {$p$};
+% Text Node
+\draw (110,178.4) node [anchor=north west][inner sep=0.75pt]    {$E$};
+% Text Node
+\draw (139,213.4) node [anchor=north west][inner sep=0.75pt]    {$S$};
+% Text Node
+\draw (408,210.4) node [anchor=north west][inner sep=0.75pt]    {$T$};
+
+
+\end{tikzpicture}
+\]
+The actual definition is as follows (following Beauville \cite{Beauville_1996}).
+\begin{definition}
+Let $T$ be a non-singular projective surface and $p \in T$, then there exists, up to isomorphism, a unique surface $S$ and a morphism $\mu: S \to T$ such that:
+\begin{itemize}
+    \item (i) Let $E = \mu^{-1}(p)$, then $E$ is isomorphic to $\Pbb^1$.
+    \item (ii) When we reistct $\mu$ to $S-E$, there is an induced isomorphism $S-E \xrightarrow{\sim} T - p$.
+\end{itemize}
+In this case, we call $E$ the \textbf{exceptional curve} of $\mu$.
+\end{definition}
+
+Here are some properties about the blow-up.
+\begin{proposition}
+    Consider the blow-up $\mu: S \to T$ at $p \in T$,
+    \begin{itemize}
+        \item (i) For a curve $C$ passing through $p$ with multiplicity $m$, then
+        \[\mu^*(C) = \overline{\mu^{-1}(C-p)} + m E.\]
+        \item (ii) $E^2 = -1$.
+        \item (iii) $\operatorname{Pic}(S) \cong \mu^*(\operatorname{Pic}(T)) \oplus \Zbb \{E\}$ (where we direct sum it with a copy of $\Zbb$ generated by $E$).
+        \item (iv) \textbf{The Ramification Formula}: $K_S = \mu^* K_T + E$.
+    \end{itemize}
+\end{proposition}
+
+\begin{proof}[Proof Idea of (ii)]
+Our focus would be on how to prove Property (ii), as it would come up again later. In this case, we want to take $C$ passing through $p$ with multiplicity $1$. If we consider its pullback, we should get
+\[\mu^*(C) = \overline{\mu^{-1}(C-p)} + E.\]
+If we consider the intersection product $\mu^*(C) \cdot E$, we would have
+\[\mu^*(C) \cdot E = (\overline{\mu^{-1}(C-p)}) \cdot E + E^2\].
+Now here $\mu^*(C) \cdot E = 0$. The term $(\overline{\mu^{-1}(C-p)}) \cdot E$ should be thought of as $1$, mostly because the curves are expected to intersect transversely in the geometric picture. This shows that
+\[0 = 1 + E^2.\]
+\end{proof}
+
+\begin{question}
+    What do blow-ups have to do with minimal models?
+\end{question}
+
+Blow-ups are associated to minimal models because minimal models care about \textbf{birational equivalences}.
+\begin{definition}
+    An irreducible and reduced curve $C$ is called a \textbf{(-1)-curve} if (i) $C$ is isomorphic to $\Pbb^1$ and (ii) $C^2 = -1$.
+\end{definition}
+
+\begin{example}
+    The exceptional curve $E$ coming from a blow-up is an example of a (-1)-curve.
+\end{example}
+
+\begin{remark}
+    (-1)-curves have no linearly equivalent (reduced) divisors aside from itself. The intuition is that the (-1)-curves should be fairly rigid. If we try to mimick this in the real geometry, the picture one should think of is that blowing up a point in a disk is ``making a Mobius band".
+\end{remark}
+
+Another ingredient we need in the background is the Riemann-Roch theorem for surfaces (following \cite{Matsuki2002}).
+
+\begin{theorem}[Riemann-Roch Theorem for Surfaces]
+If $D$ is any divisor on a non-singular projective surface $S$, then we have the formula
+\[\chi(\mathcal{O}_S(D)) = \frac{1}{2} (D - K_S) \cdot D + \chi(\mathcal{O}_S).\]
+\end{theorem}
+
+As an application of the preceding theorem, we have that:
+\begin{theorem}\label{thm::-1_characterization_nef}
+    An irreducible and reduced curve $E$ is a $(-1)$-curve if and only if $K_S \cdot E < 0$ and $E^2 < 0$.
+\end{theorem}
+
+\begin{proof}
+The Riemann-Roch theorem for surfaces above can be used to derive the arithmetic genus formula, which gives that $h^1(E, \mathcal{O}_E) = \frac{1}{2} (K_S + E) \cdot E + 1$. Suppose $E$ is a $(-1)$-curve, then $E \cong \Pbb^1$ and $E^2 = -1$. This tells us that
+\[0 = h^1(E, \mathcal{O}_E) = \frac{1}{2} K_S \cdot E + \frac{1}{2} E^2 + 1 \implies \frac{1}{2} K_S \cdot E = -\frac{1}{2} < 0.\]
+Now suppose $K_S \cdot E < 0$ and $E^2 < 0$, then we have that $0 \leq h^1(E, \mathcal{O}_E) = \frac{1}{2} (K_S + E) \cdot E + 1$. Since $K_S \cdot E$ and $E^2$ are both negative, we must have that they are both $-1$ for the term to still be non-negative. This also shows that $H^1(E, \mathcal{O}_E) = 0$.
+\end{proof}
+
+\subsection{Castelnuovo's Contractibility Criterion}
+So far, we have been constructing birational equivalences ``going up", but we would like a way to ``go down". This is what the contractibility criterion tells us.
+
+\begin{theorem}[Castelnuovo's Contractibility Criterion]
+    Let $S$ be a non-singular projective surface and $E \subset S$ a (-1)-curve. Then there exists a projective surface $T$ with a morphism $\mu: S \to T$ (called the \textbf{contraction of $E$}) such that:
+    \begin{itemize}
+        \item (i) $\mu(E) = \textbf{pt}$ where $\textbf{pt}$ is some fixed point in $T$.
+        \item (ii) $T$ is non-singular.
+    \end{itemize}
+    In fact, $\mu$ is the \textbf{blow-up} of $T$ at $p$. 
+\end{theorem}
+The slogan to keep in mind is that ``we can always contract $(-1)$-curves for surfaces". Here we look at the proof outline given in \cite{Beauville_1996}.
+
+\begin{proof}[Proof Strategy]
+The proof of composed of two parts.
+\begin{enumerate}
+    \item In Part (I), we would like to construct a morphism $\phi$ that both gives a contraction while keeping the space non-singular. Formally, we would like to consider a morphism $\phi$ by taking some hyperplane section of $S$, and then modifying it (call this $H'$). Then we choose a ``clever" choice of basis of the term
+    \[H^0(S, \mathcal{O}_S(H'))\]
+    that embeds $S - E$ into $\Pbb^n$ but contracts $E$ to a point, call this $\phi$. The issue is that this embedding $\phi$ so far \textbf{may not be non-singular}.
+    \item In Part (II), we would like to change $\phi$ to be non-singular, this is where the bulk of the proof lies. Let $\hat{\Abb^2}$ be the blow-up of $\Abb^2$ at $(0,0)$, and $\psi: \hat{\Abb^2} \to \Abb^2$ be the corresponding blow-up. In this case, we would like to construct some open neighborhood $U \subset S$ of $E$, and the proof constructs a commutative diagram:
+    % https://q.uiver.app/#q=WzAsNCxbMCwwLCJVIl0sWzAsMiwiXFxwaGkoVSkiXSxbMiwwLCJcXGhhdHtcXG1hdGhiYntBfX1eMiJdLFsyLDIsIlxcbWF0aGJie0F9XjIiXSxbMCwxLCJcXHBoaSIsMl0sWzIsMywiXFxwc2kiXSxbMCwyLCJoIl0sWzEsMywiXFxvdmVybGluZXtofSIsMl1d
+\[\begin{tikzcd}
+	U && {\hat{\mathbb{A}}^2} \\
+	\\
+	{\phi(U)} && {\mathbb{A}^2}
+	\arrow["h", from=1-1, to=1-3]
+	\arrow["\phi"', from=1-1, to=3-1]
+	\arrow["\psi", from=1-3, to=3-3]
+	\arrow["{\overline{h}}"', from=3-1, to=3-3]
+\end{tikzcd}\]
+Then one argues that this diagram forces an isomorphism between an open neighborhood of $p \in T$ and of the origin in $\Abb^2$. A lot of the work goes into the construction of $h$ and $\overline{h}$ and arguing the isomorphism.
+\end{enumerate}
+Here $\phi$ is $\mu$ in the statement.
+\end{proof}
+
+Now we can consider a minimal model program where:
+\[\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,300); %set diagram left start at 0, and has height of 300
+
+%Shape: Rectangle [id:dp4871018136715215] 
+\draw   (95,30) -- (165,30) -- (165,70) -- (95,70) -- cycle ;
+%Shape: Rectangle [id:dp9701809648724748] 
+\draw   (138,130) -- (237,130) -- (237,186.1) -- (138,186.1) -- cycle ;
+%Straight Lines [id:da8179400479562642] 
+\draw    (237,158.1) -- (317,158.1) ;
+\draw [shift={(319,158.1)}, rotate = 180] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Shape: Rectangle [id:dp5609588533428905] 
+\draw   (326,138) -- (396,138) -- (396,178) -- (326,178) -- cycle ;
+%Straight Lines [id:da3684489724067812] 
+\draw    (151,72.1) -- (151,126.1) ;
+\draw [shift={(151,128.1)}, rotate = 270] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Shape: Rectangle [id:dp5581966205881901] 
+\draw   (22,106) -- (92,106) -- (92,146) -- (22,146) -- cycle ;
+%Straight Lines [id:da6278659696568495] 
+\draw    (124,171.1) -- (54.97,158.46) ;
+\draw [shift={(53,158.1)}, rotate = 10.38] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Straight Lines [id:da12033456505493423] 
+\draw    (55,98.1) -- (82.93,53.79) ;
+\draw [shift={(84,52.1)}, rotate = 122.23] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+
+% Text Node
+\draw (113,42.4) node [anchor=north west][inner sep=0.75pt]    {$Start$};
+% Text Node
+\draw (189,41.4) node [anchor=north west][inner sep=0.75pt]    {$S$};
+% Text Node
+\draw (219,41) node [anchor=north west][inner sep=0.75pt]   [align=left] {Non-Singular Projective Surface};
+% Text Node
+\draw (148,139) node [anchor=north west][inner sep=0.75pt]   [align=left] {Is there \\a (-1)-curve};
+% Text Node
+\draw (349,151) node [anchor=north west][inner sep=0.75pt]   [align=left] {End};
+% Text Node
+\draw (24,109) node [anchor=north west][inner sep=0.75pt]   [align=left] {Contract\\(-1)-curve};
+
+
+\end{tikzpicture}\]
+
+The ambiguity is - \textbf{does this process go on forever or can it terminate}. We note it has to terminate, due to the following proposition.
+\begin{proposition}
+    For the blow-up $\mu: S \to T$,
+    \[\dim_{\Rbb}(H^1(S, \Rbb)) - 1 = \dim_{\Rbb}(H^1(T, \Rbb)).\]
+    Thus, the cohomology dimension decreases as we move repeated down.
+\end{proposition}
+
+\subsection{Nef Canonical Divisors and the Extremal Contraction Theorem}
+
+We would like a way to detect if we still have $(-1)$-curves or not. Let us now switch from thinking about $(-1)$-curves to if $K_S$ is nef or not.
+\begin{definition}
+A line bundle $L \to S$ is \textbf{nef} if $L \cdot C \geq 0$ for any curve $C \subset S$.
+\end{definition}
+
+\textbf{Observation:} $K_S$ being not nef detects (-1)-curves. Indeed, recall from Theorem~\ref{thm::-1_characterization_nef} that $E$ is a $(-1)$-curve if and only if $K_S \cdot E < 0$ and $E^2 < 0$.
+
+\begin{theorem}
+    Let $S$ be a non-singular projective surface. If $K_S$ is not nef, then there exists a morphism $\phi: S \to W$ called an \textbf{extremal contraction} such that:
+    \begin{itemize}
+        \item (i) $\phi$ is not an isomorphism.
+        \item (ii) For a curve $C \subset S$, $\phi(C) = \textbf{pt}$ implies $K_S \cdot C < 0$.
+        \item (iii) All the curves contracted by $\phi$ are \textbf{numerically proportional} to each other - ie. $\phi(C) = \textbf{pt}$ and $\phi(D) = \textbf{pt}$ implies that $[D] = c[C]$ in $H_2(S, \Rbb)$ and $c \in \Qbb_{\geq 0}$.
+        \item (iv) $\phi$ has connected fibers with $W$ normal and projective.
+    \end{itemize}
+    Note here $W$ might not be a surface - it could also be a curve.
+\end{theorem}
+
+\begin{remark}
+    Here we give an interpretation / idea for what each of the conditions are good for:
+    \begin{itemize}
+        \item (i) prevents the map $\phi$ from being the trivial map.
+        \item (ii) stipulates that we are contracting ``what we want" (some curves that pair negatively with $K_S$)
+        \item (iii) stipulates that one class of curve is being contracted here up to equivalence.
+        \item (iv) Keeps $W$ as ``big as possible".
+    \end{itemize}
+\end{remark}
+
+\begin{proof}[Proof Idea]
+    The proof is similar to the strategy of Castelnuovo's Contractibility Criterion, but there are two problems to ideal with in this construction:
+    \begin{enumerate}
+        \item Rationality
+        \item Basepoint Freeness
+    \end{enumerate}
+    How to overcome them may be discussed next week.
+\end{proof}
+
+\newpage
+\section{Lecture September 19th (by Emma Dooley)}
+
+So far, we have the following \textbf{provisional minimal model program} in dimension $2$:
+\[\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,396); %set diagram left start at 0, and has height of 396
+
+%Shape: Rectangle [id:dp996450695974315] 
+\draw   (281,91.71) -- (391,91.71) -- (391,149.15) -- (281,149.15) -- cycle ;
+%Straight Lines [id:da7284614703008454] 
+\draw    (233.59,122.16) -- (279,122.08) ;
+\draw [shift={(281,122.08)}, rotate = 179.9] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Shape: Rectangle [id:dp9171817811970688] 
+\draw   (190.79,84.1) -- (233.59,122.16) -- (190.79,160.23) -- (148,122.16) -- cycle ;
+%Shape: Rectangle [id:dp3560092593351779] 
+\draw   (132,22) -- (250,22) -- (250,62) -- (132,62) -- cycle ;
+%Straight Lines [id:da6717126609299976] 
+\draw    (191,63.1) -- (190.81,82.1) ;
+\draw [shift={(190.79,84.1)}, rotate = 270.56] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Straight Lines [id:da9582420642632001] 
+\draw    (190.79,160.23) -- (190.61,179.23) ;
+\draw [shift={(190.59,181.23)}, rotate = 270.56] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Shape: Rectangle [id:dp20347663843387376] 
+\draw   (133,183) -- (251,183) -- (251,223) -- (133,223) -- cycle ;
+%Straight Lines [id:da5001850693565383] 
+\draw    (190.79,224.23) -- (190.61,243.23) ;
+\draw [shift={(190.59,245.23)}, rotate = 270.56] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Shape: Rectangle [id:dp3716100683725938] 
+\draw   (190.59,245.23) -- (255.88,303.3) -- (191.44,360.62) -- (126.14,302.54) -- cycle ;
+%Straight Lines [id:da3421252807844001] 
+\draw    (126.14,302.54) -- (48.96,161.85) ;
+\draw [shift={(48,160.1)}, rotate = 61.25] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Shape: Rectangle [id:dp050343645217196364] 
+\draw   (20,118) -- (90,118) -- (90,158) -- (20,158) -- cycle ;
+%Straight Lines [id:da5431412441974323] 
+\draw    (58.14,117.54) -- (130.61,42.54) ;
+\draw [shift={(132,41.1)}, rotate = 134.01] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Straight Lines [id:da24331943489711816] 
+\draw    (255.88,303.3) -- (332,304.08) ;
+\draw [shift={(334,304.1)}, rotate = 180.59] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Shape: Rectangle [id:dp7489556286908243] 
+\draw   (337,281) -- (407,281) -- (407,321) -- (337,321) -- cycle ;
+%Straight Lines [id:da5269589657064031] 
+\draw    (391.88,120.3) -- (468,121.08) ;
+\draw [shift={(470,121.1)}, rotate = 180.59] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Shape: Rectangle [id:dp8409210980362921] 
+\draw   (473,98) -- (543,98) -- (543,138) -- (473,138) -- cycle ;
+
+% Text Node
+\draw (295,103.08) node [anchor=north west][inner sep=0.75pt]   [align=left] {S is minimal\\model};
+% Text Node
+\draw (164,114.4) node [anchor=north west][inner sep=0.75pt]    {$K_{S} \ nef?$};
+% Text Node
+\draw (144,23) node [anchor=north west][inner sep=0.75pt]   [align=left] {S nonsingular\\+ projective};
+% Text Node
+\draw (144,185.4) node [anchor=north west][inner sep=0.75pt]    {$ \begin{array}{l}
+\exists \ \phi :S\ \rightarrow W,\\
+( Use\ ECT)
+\end{array}$};
+% Text Node
+\draw (155,281) node [anchor=north west][inner sep=0.75pt]   [align=left] {Contract\\(-1)-curves?};
+% Text Node
+\draw (31,127.4) node [anchor=north west][inner sep=0.75pt]    {$S:=W$};
+% Text Node
+\draw (46,230) node [anchor=north west][inner sep=0.75pt]   [align=left] {Yes};
+% Text Node
+\draw (241,99) node [anchor=north west][inner sep=0.75pt]   [align=left] {Yes};
+% Text Node
+\draw (193,158) node [anchor=north west][inner sep=0.75pt]   [align=left] {No};
+% Text Node
+\draw (273,272) node [anchor=north west][inner sep=0.75pt]   [align=left] {No};
+% Text Node
+\draw (365,293) node [anchor=north west][inner sep=0.75pt]   [align=left] {?};
+% Text Node
+\draw (501,110) node [anchor=north west][inner sep=0.75pt]   [align=left] {End};
+
+
+\end{tikzpicture}
+\]
+Today we want to discuss \ul{what happens in the question mark}.\\
+
+Before that, although we did not prove the extremal contraction theorem (ECT), we would like to state two theorems that are helpful in its proof.
+\begin{theorem}[The Rationality Theorem]
+    If $K_S$ is not nef and $A$ is an ample divisor on $S$, then the positive number
+    \[r = \operatorname{sup} \{t \in \Rbb\ |\ A + t K_S \text{ is nef}\} \]
+    is rational.
+\end{theorem}
+
+\begin{theorem}[Basepoint Freeness]
+    Let $L$ be a rational divisor on $S$ with $L = A + r K_S$ (here $A$ is ample), then assuming $L$ is nef, then $|m L|$ is base-point free for $m >> 0$.
+\end{theorem}
+
+For now, we still work with surfaces, but let us look at the question mark in the diagram now.
+\begin{question}
+    What is missing in this diagram?
+\end{question}
+Recall from the first lecture, it turns out that what we are missing is the \textbf{characterization of the $\overline{NE}(S)$ with respect to extremal rays}.
+
+\begin{definition}
+    The collection of \textbf{extremal rays} is the subset $\Rbb_+[C] \subset \operatorname{NE}(S)$ composing of all curves classes that are numerically proportional to $[C]$, which are the curves contracted by extremal contraction $\phi: S \to W$.
+\end{definition}
+
+% \begin{definition}
+% The \textbf{extremal rays} $\Rbb_+[C] \subset \overline{NE}(S)$ is the collection of all curve classes \textbf{numerically proporitional) to $[C]$ which are contracted by $\phi: S \to W$, where $\phi$ is an \textbf{extremal contraction}.
+% \end{definition}
+
+The \textbf{goals} for this talk is to:
+\begin{enumerate}
+    \item State the Cone Theorem in dimension 2.
+    \item State the Contraction Theorem in dimension 2.
+    \item Complete the minimal model program in dimension 2.
+\end{enumerate}
+With this completion, we will also discuss Mori fibered spaces.
+
+\subsection{The Cone Theorem in Dimension 2}
+
+\textbf{Notation:} For a curve $D$, we write $\overline{NE}(S)_{D \geq 0}$ to mean the collection of curves within whose intersection product with $D$ is $\geq 0$.\\
+
+The Cone theorem states that
+\begin{theorem}[The Cone Theorem in Dimension 2]
+  We have that $$\overline{NE}(S) = \overline{NE}(S)_{K_S \geq 0} + \sum_i \Rbb_+[C_i],$$ where the $C_i$'s compose countably many rational curves on $S$. Furthermore, fix an ample $H$, given any $\epsilon > 0$, there are only finitely many of these rational curves, say $C_1, ..., C_r$ such that
+  \[\overline{NE}(S) = \overline{NE}(S)_{K_S + \epsilon H  \geq 0} + \sum_{i=1}^t \Rbb_+[C_i].\]
+\end{theorem}
+
+\begin{remark}
+    If $S$ is Fano, then $\overline{NE}(S) \subseteq N^1(S)$ (which $N^1(S)$ is the classes of curves mod numerical equivalence) is a rational polytope, spanned by classes of rational curves.
+\end{remark}
+
+The proof of the cone theorem is very technical, so we omit the details here.
+
+\subsection{The Contraction Theorem in Dimension 2}
+
+\textbf{Notation:} For a curve $D$, we write $\overline{N}^1(S)_{D < 0}$ to mean the collection of curves within whose intersection product with $D$ is $< 0$.\\
+
+The Contraction theorem states that
+\begin{theorem}
+    For each extremal ray $R$ in $N^1(S)_{K_S < 0}$, there exists a contraction $\operatorname{cont}_R: S \to W$ (called \textbf{the contraction of $R$}), such that:
+    \[\text{$\operatorname{cont}_R(C) = \text{pt}$ if and only if $[C] \in R$.}\]
+    Conversely, any extremal contraction, as in ECT, is the \textbf{contraction of some extremal ray}.
+\end{theorem}
+
+\begin{proof}[Proof Idea]
+    Let $R$ be an extremal ray in $\overline{NE}(S)$, then there exists a nef divisor $L$ on $S$ such that
+    \[R = \overline{NE}(S) \cap L^{\bot},\]
+    where $L^{\bot} \coloneqq \{z \in N^1(S)\ |\ L \cdot z = 0\}$, and moreover, $A = L - r K_S$ is ample. The ampleness requires the usage of \textbf{Kleman's criterion}. Thus, the fact that $L = A + r K_S$ implies that $|mL|$ is basepoint free for some $m >> 0$. Since $|mL|$ is basepoint free, it induces a map to projective space, which yields a map $\phi: S \to W$. This can be shown to be an extremal contraction, and $\phi(C) = \text{pt}$ if and only if $C \in R$.\\
+
+    Conversely, suppose we are given an extremal contraction $\phi: S \to W$. Let $H$ be ample on $W$ and $M = \phi^* H$, one can check $M$ is a nef line bundle, and $\overline{NE}(S) \cap M^{\bot} \neq \emptyset$. The \textbf{cone theorem} then applies that there exists an extremal ray $R \in \overline{NE}(S)$ such that the contraction $\operatorname{cont}_{R}$ coincides with $\phi$ (ie. $\operatorname{cont}_R = \phi$).
+\end{proof}
+
+\subsection{The Minimal Model Program in Dimension 2 and Mori Fibre Spaces}
+
+With the cone theorem and contraction theorem above, we can complete the minimal model program to:
+\[\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,379); %set diagram left start at 0, and has height of 379
+
+%Shape: Rectangle [id:dp47453818256143165] 
+\draw   (301,96.35) -- (411,96.35) -- (411,153.79) -- (301,153.79) -- cycle ;
+%Straight Lines [id:da29118761506098856] 
+\draw    (253.59,126.8) -- (299,126.72) ;
+\draw [shift={(301,126.72)}, rotate = 179.9] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Shape: Rectangle [id:dp6389744954137545] 
+\draw   (210.79,88.74) -- (253.59,126.8) -- (210.79,164.87) -- (168,126.8) -- cycle ;
+%Shape: Rectangle [id:dp904937154935525] 
+\draw   (152,26.64) -- (270,26.64) -- (270,66.64) -- (152,66.64) -- cycle ;
+%Straight Lines [id:da884425598348957] 
+\draw    (211,67.74) -- (210.81,86.74) ;
+\draw [shift={(210.79,88.74)}, rotate = 270.56] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Straight Lines [id:da7415039204414666] 
+\draw    (210.79,164.87) -- (210.61,183.87) ;
+\draw [shift={(210.59,185.87)}, rotate = 270.56] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Shape: Rectangle [id:dp05329088220392042] 
+\draw  [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,draw opacity=1 ] (153,187.64) -- (282,187.64) -- (282,237.3) -- (153,237.3) -- cycle ;
+%Straight Lines [id:da6049540241535263] 
+\draw    (212,237.3) -- (210.81,247.88) ;
+\draw [shift={(210.59,249.87)}, rotate = 276.42] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Shape: Rectangle [id:dp32277497921875575] 
+\draw  [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,draw opacity=1 ] (210.59,249.87) -- (275.88,307.94) -- (211.44,365.26) -- (146.14,307.18) -- cycle ;
+%Straight Lines [id:da23352157497595316] 
+\draw    (146.14,307.18) -- (93.34,248.78) ;
+\draw [shift={(92,247.3)}, rotate = 47.88] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Shape: Rectangle [id:dp7057565291273805] 
+\draw   (40,122.64) -- (110,122.64) -- (110,162.64) -- (40,162.64) -- cycle ;
+%Straight Lines [id:da9422071568267202] 
+\draw    (78.14,122.18) -- (150.61,47.18) ;
+\draw [shift={(152,45.74)}, rotate = 134.01] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Straight Lines [id:da5882286816159596] 
+\draw    (275.88,307.94) -- (352,308.72) ;
+\draw [shift={(354,308.74)}, rotate = 180.59] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Shape: Rectangle [id:dp09549456826104796] 
+\draw  [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,draw opacity=1 ] (357,265.64) -- (430,265.64) -- (430,336.3) -- (357,336.3) -- cycle ;
+%Straight Lines [id:da253639555555663] 
+\draw    (411.88,124.94) -- (488,125.72) ;
+\draw [shift={(490,125.74)}, rotate = 180.59] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Shape: Rectangle [id:dp8190984172625958] 
+\draw   (493,102.64) -- (563,102.64) -- (563,142.64) -- (493,142.64) -- cycle ;
+%Shape: Rectangle [id:dp12637891035351723] 
+\draw  [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,draw opacity=1 ] (10,180.3) -- (114,180.3) -- (114,243) -- (10,243) -- cycle ;
+%Straight Lines [id:da12917866474270512] 
+\draw    (66,180) -- (66,162.3) ;
+\draw [shift={(66,160.3)}, rotate = 90] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Straight Lines [id:da6981453659860997] 
+\draw    (429.88,307.94) -- (506,308.72) ;
+\draw [shift={(508,308.74)}, rotate = 180.59] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Shape: Rectangle [id:dp14897300190247553] 
+\draw   (511,285.64) -- (581,285.64) -- (581,325.64) -- (511,325.64) -- cycle ;
+
+% Text Node
+\draw (315,107.72) node [anchor=north west][inner sep=0.75pt]   [align=left] {S is minimal\\model};
+% Text Node
+\draw (184,119.04) node [anchor=north west][inner sep=0.75pt]    {$K_{S} \ nef?$};
+% Text Node
+\draw (164,27.64) node [anchor=north west][inner sep=0.75pt]   [align=left] {S nonsingular\\+ projective};
+% Text Node
+\draw (51,132.04) node [anchor=north west][inner sep=0.75pt]    {$S:=W$};
+% Text Node
+\draw (294,281.64) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,opacity=1 ] [align=left] {Yes};
+% Text Node
+\draw (261,103.64) node [anchor=north west][inner sep=0.75pt]   [align=left] {Yes};
+% Text Node
+\draw (213,162.64) node [anchor=north west][inner sep=0.75pt]   [align=left] {No};
+% Text Node
+\draw (86,268.64) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,opacity=1 ] [align=left] {No};
+% Text Node
+\draw (521,114.64) node [anchor=north west][inner sep=0.75pt]   [align=left] {End};
+% Text Node
+\draw (155,190.64) node [anchor=north west][inner sep=0.75pt]  [font=\footnotesize,color={rgb, 255:red, 74; green, 144; blue, 226 }  ,opacity=1 ] [align=left] {Use Cone Theorem and\\Contraction Theorem,\\$\displaystyle \exists \ \phi :\ S\ \rightarrow \ W$};
+% Text Node
+\draw (172,290) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,opacity=1 ] [align=left] {$\displaystyle \operatorname{ \begin{array}{{>{\displaystyle}l}}
+dimW\ \\
+< \ \dim S?
+\end{array}}$};
+% Text Node
+\draw (20,183) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,opacity=1 ] [align=left] {$\displaystyle \phi :S\rightarrow W$\\Contract (-1)-\\curves};
+% Text Node
+\draw (539,297.64) node [anchor=north west][inner sep=0.75pt]   [align=left] {End};
+% Text Node
+\draw (355,272) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,opacity=1 ] [align=left] {$\displaystyle \phi :S\rightarrow W$\\Mori Fibre\\Spaces};
+
+
+\end{tikzpicture}
+\]
+\ul{The upshot is that an extremal contraction is either a (-1)-contraction or a Mori fibre space, by the diagram above.}\\
+
+Let us explain what a \textbf{Mori fibre space} is.
+\begin{definition}
+    A \textbf{Mori fibre space} is an extremal contraction $\phi: S \to W$ such that $\operatorname{dim} S < \operatorname{dim} W$.
+\end{definition}
+
+\begin{remark}
+    The extremal contraction theorem implies that if the contraction does not drop the dimension (ie. not a Mori fibre space), then it is the contraction of a $(-1)$-curve.
+\end{remark}
+
+Following \textbf{Basic Properties I} of \cite{Matsuki2002}, we state that:
+\begin{proposition}
+    A $\phi: S \to W$ is a Mori fibre space if and only if both of the following conditions hold:
+    \begin{enumerate}
+        \item $\phi$ has connected fibers onto normal projective $W$ with $\dim W < \dim S$.
+        \item All curves $C$ in fibres are numerically proportional, with $K_S \cdot C < 0$.
+    \end{enumerate}
+\end{proposition}
+
+\begin{remark}
+    Recall that two curves $C, D$ on $S$ are numerically proportional if $[D] = c[C]$ in $H_2(S; \Rbb)$ for some $c \in \Qbb_{> 0}$.
+\end{remark}
+
+\begin{theorem}[Characterization of Mori Fibre Spaces in Dimension 2]
+Let $\phi: S \to W$ be a Mori fiber space (here $S$ is a surface).
+\begin{enumerate}
+    \item If $\dim W = 1$, then $W$ is a non-singular projective curve and every fiber of $\phi: S \to W$ is isomorphic to $\Pbb^1$. In particular, this means that $\phi: S \to W$ is a $\Pbb^1$-bundle (ie. for each $p \in W$, there is a Zariski open set $U$ containing $p$ such that the following diagram commutes)
+% https://q.uiver.app/#q=WzAsNCxbMSwwLCJVIFxcdGltZXMgXFxtYXRoYmJ7UH1eMSJdLFsxLDEsIlUiXSxbMCwxLCJVIl0sWzAsMCwiXFxwaGleey0xfShVKSJdLFsyLDEsIlxcc2ltIl0sWzAsMSwiXFxwaV8xIl0sWzMsMF0sWzMsMiwiXFxwaGkiLDJdXQ==
+\[\begin{tikzcd}
+	{\phi^{-1}(U)} & {U \times \mathbb{P}^1} \\
+	U & U
+	\arrow[from=1-1, to=1-2]
+	\arrow["\phi"', from=1-1, to=2-1]
+	\arrow["{\pi_1}", from=1-2, to=2-2]
+	\arrow["\sim", from=2-1, to=2-2]
+\end{tikzcd}\]
+Here, $\pi_1: U \times \Pbb^1 \to U$ is the projection onto the first factor.
+    \item If $\dim W = 0$, then $S \cong \Pbb^2$ and $\phi: S \to W = \text{pt}$ is the obvious morphism.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}
+This theorem leads us to a classification of all extremal rays in dimension 2.    
+\end{remark}
+
+\newpage
+\section{Lecture September 26th (by Mattie Ji)}
+
+\textbf{Description:} In this note, I will discuss basic properties of minimal models and canonical models in dimension 2. The main reference is Section 1.5 - 1.6 of \cite{Matsuki2002}. Unless specified otherwise, we are almost certainly always working over $\Cbb$ in dimension $2$.
+
+\subsection{Basic Properties of Minimal Models}
+
+Recall previously, we have established a schematic picture of the Minimal Model Program (MMP) at Dimension 2 as:
+\[
+\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,379); %set diagram left start at 0, and has height of 379
+
+%Shape: Rectangle [id:dp410096905465557] 
+\draw  [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,draw opacity=1 ] (301,96.35) -- (411,96.35) -- (411,153.79) -- (301,153.79) -- cycle ;
+%Straight Lines [id:da3761079937338381] 
+\draw [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,draw opacity=1 ]   (253.59,126.8) -- (299,126.72) ;
+\draw [shift={(301,126.72)}, rotate = 179.9] [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,draw opacity=1 ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Shape: Rectangle [id:dp7406209358847524] 
+\draw   (210.79,88.74) -- (253.59,126.8) -- (210.79,164.87) -- (168,126.8) -- cycle ;
+%Shape: Rectangle [id:dp1575103949348835] 
+\draw   (152,26.64) -- (270,26.64) -- (270,66.64) -- (152,66.64) -- cycle ;
+%Straight Lines [id:da45538149836721453] 
+\draw    (211,67.74) -- (210.81,86.74) ;
+\draw [shift={(210.79,88.74)}, rotate = 270.56] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Straight Lines [id:da620596380027918] 
+\draw [color={rgb, 255:red, 0; green, 0; blue, 0 }  ,draw opacity=1 ]   (210.79,164.87) -- (210.61,183.87) ;
+\draw [shift={(210.59,185.87)}, rotate = 270.56] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ,draw opacity=1 ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Shape: Rectangle [id:dp9059348169970133] 
+\draw  [color={rgb, 255:red, 0; green, 0; blue, 0 }  ,draw opacity=1 ] (153,187.64) -- (282,187.64) -- (282,237.3) -- (153,237.3) -- cycle ;
+%Straight Lines [id:da6945684892038931] 
+\draw [color={rgb, 255:red, 0; green, 0; blue, 0 }  ,draw opacity=1 ]   (212,237.3) -- (210.81,247.88) ;
+\draw [shift={(210.59,249.87)}, rotate = 276.42] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ,draw opacity=1 ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Shape: Rectangle [id:dp6885348439238859] 
+\draw  [color={rgb, 255:red, 0; green, 0; blue, 0 }  ,draw opacity=1 ] (210.59,249.87) -- (275.88,307.94) -- (211.44,365.26) -- (146.14,307.18) -- cycle ;
+%Straight Lines [id:da28021398474986525] 
+\draw [color={rgb, 255:red, 0; green, 0; blue, 0 }  ,draw opacity=1 ]   (146.14,307.18) -- (93.34,248.78) ;
+\draw [shift={(92,247.3)}, rotate = 47.88] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ,draw opacity=1 ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Shape: Rectangle [id:dp47966677565410765] 
+\draw   (40,122.64) -- (110,122.64) -- (110,162.64) -- (40,162.64) -- cycle ;
+%Straight Lines [id:da07305338222947044] 
+\draw    (78.14,122.18) -- (150.61,47.18) ;
+\draw [shift={(152,45.74)}, rotate = 134.01] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Straight Lines [id:da09735649106141586] 
+\draw [color={rgb, 255:red, 0; green, 0; blue, 0 }  ,draw opacity=1 ]   (275.88,307.94) -- (352,308.72) ;
+\draw [shift={(354,308.74)}, rotate = 180.59] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ,draw opacity=1 ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Shape: Rectangle [id:dp9812200001593144] 
+\draw  [color={rgb, 255:red, 0; green, 0; blue, 0 }  ,draw opacity=1 ] (357,265.64) -- (430,265.64) -- (430,336.3) -- (357,336.3) -- cycle ;
+%Straight Lines [id:da7144465843319414] 
+\draw    (411.88,124.94) -- (488,125.72) ;
+\draw [shift={(490,125.74)}, rotate = 180.59] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Shape: Rectangle [id:dp9140675849424778] 
+\draw   (493,102.64) -- (563,102.64) -- (563,142.64) -- (493,142.64) -- cycle ;
+%Shape: Rectangle [id:dp19327133038263933] 
+\draw  [color={rgb, 255:red, 0; green, 0; blue, 0 }  ,draw opacity=1 ] (10,180.3) -- (114,180.3) -- (114,243) -- (10,243) -- cycle ;
+%Straight Lines [id:da02405582243687554] 
+\draw [color={rgb, 255:red, 0; green, 0; blue, 0 }  ,draw opacity=1 ]   (66,180) -- (66,162.3) ;
+\draw [shift={(66,160.3)}, rotate = 90] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ,draw opacity=1 ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Straight Lines [id:da3319659697174021] 
+\draw [color={rgb, 255:red, 0; green, 0; blue, 0 }  ,draw opacity=1 ]   (429.88,307.94) -- (506,308.72) ;
+\draw [shift={(508,308.74)}, rotate = 180.59] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ,draw opacity=1 ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Shape: Rectangle [id:dp24515872265633365] 
+\draw  [color={rgb, 255:red, 0; green, 0; blue, 0 }  ,draw opacity=1 ] (511,285.64) -- (581,285.64) -- (581,325.64) -- (511,325.64) -- cycle ;
+
+% Text Node
+\draw (315,107.72) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,opacity=1 ] [align=left] {S is minimal\\model};
+% Text Node
+\draw (184,119.04) node [anchor=north west][inner sep=0.75pt]    {$K_{S} \ nef?$};
+% Text Node
+\draw (164,27.64) node [anchor=north west][inner sep=0.75pt]   [align=left] {S nonsingular\\+ projective};
+% Text Node
+\draw (51,132.04) node [anchor=north west][inner sep=0.75pt]    {$S:=W$};
+% Text Node
+\draw (294,281.64) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 0; green, 0; blue, 0 }  ,opacity=1 ] [align=left] {Yes};
+% Text Node
+\draw (261,103.64) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,opacity=1 ] [align=left] {Yes};
+% Text Node
+\draw (213,162.64) node [anchor=north west][inner sep=0.75pt]   [align=left] {No};
+% Text Node
+\draw (86,268.64) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 0; green, 0; blue, 0 }  ,opacity=1 ] [align=left] {No};
+% Text Node
+\draw (521,114.64) node [anchor=north west][inner sep=0.75pt]   [align=left] {End};
+% Text Node
+\draw (155,190.64) node [anchor=north west][inner sep=0.75pt]  [font=\footnotesize,color={rgb, 255:red, 0; green, 0; blue, 0 }  ,opacity=1 ] [align=left] {Use Cone Theorem and\\Contraction Theorem,\\$\displaystyle \exists \ \phi :\ S\ \rightarrow \ W$};
+% Text Node
+\draw (172,290) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 0; green, 0; blue, 0 }  ,opacity=1 ] [align=left] {$\displaystyle \operatorname{ \begin{array}{{>{\displaystyle}l}}
+dimW\ \\
+< \ \dim S?
+\end{array}}$};
+% Text Node
+\draw (20,183) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 0; green, 0; blue, 0 }  ,opacity=1 ] [align=left] {$\displaystyle \phi :S\rightarrow W$\\Contract (-1)-\\curves};
+% Text Node
+\draw (539,297.64) node [anchor=north west][inner sep=0.75pt]   [align=left] {End};
+% Text Node
+\draw (355,272) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 0; green, 0; blue, 0 }  ,opacity=1 ] [align=left] {$\displaystyle \phi :S\rightarrow W$\\Mori Fibre\\Spaces};
+
+
+\end{tikzpicture}
+\]
+We discussed some properties of \textbf{Mori Fibre Spaces} below. Our focus today is to examine the other side of the picture - ie. when $S$ is a \textbf{minimal model}.\\
+
+The two key theorem we will discuss is the \textbf{Hard Dichotomy Theorem} and the \textbf{Abundance Theorem}. As an application, the two theorems combined can lead to a streamlined proof of the \textbf{Enriques-Kodaira classification of surfaces}, which will be the topic next week.\\
+
+We have not really defined what a minimal model is yet (in the notes), but we have been calling the upper right box in the diagram a ``minimal model". So formally,
+\begin{definition}
+    A non-singular projective surface $S$ is a \textbf{minimal bundle} if its canonical divisor $K_S$ is nef.
+\end{definition}
+
+A related concept we want to examine, which will be important in the classification of surfaces later on, is the concept of \textbf{Kodaira dimension}.
+
+\begin{definition}
+    Let $S$ be a non-singular projective variety and $L \to S$ a line bundle on $S$. The \textbf{Iitaka dimension} $\kappa(S, L)$ of $S$ is:
+    \begin{itemize}
+        \item $-\infty$ if $H^0(S, n L) = 0$ for all natural numbers $n > 0$.
+        \item Otherwise, $\kappa(S, L)$ is the maximum dimension of the image of the natural rational map $\phi_{|nL|}: S --> \Pbb(H^0(S, nL)^*)$ for $n > 0$.
+    \end{itemize}
+    The \textbf{Kodaira dimension} $\kappa(S)$ is when $L = K_S$ is the canonical bundle/divisor. For a singular projective variety $T$, one finds a birational map $v: S \to T$ for $S$ singular and define $\kappa(T) \coloneqq \kappa(S)$.
+\end{definition}
+
+\textbf{Properties of Kodaira Dimension:}
+\begin{proposition}
+    \begin{enumerate}
+        \item The Kodaira dimension is a birational invariant.
+        \item There exists $m_0 \in \Nbb$ and $\alpha, \beta > 0$ such that
+        \[\alpha m^{\kappa(S)} \leq h^0(S, m m_0 K_S) \leq \beta m^{\kappa(S)}, \forall m \in \Nbb.\]
+        $\kappa(S) = 0$ if and only if $h^0(S, m K_S) \leq 1$ for all $m$ and at least one of the $m$'s gives non-zero $h^0$.
+    \end{enumerate}
+    The last bullet leads to an equivalent way, often more useful way, to compute
+    \[\kappa(S, L) = \underbrace{\lim \sup}_{n \to +\infty} \frac{\operatorname{log} h^0(S, nL)}{\log n}.\]
+\end{proposition}
+
+
+Here are some examples of Kodaira dimension discussions.
+\begin{example}
+    Take $S = \Pbb^2$ the complex projective plane. In this case $K_S$ can be identified as $-3 H$ where $H$ is the hyperplane divisor. The sections of $O(-n)$ for $n > 0$ are zero, and hence one has
+    \[\kappa(\Pbb^2) = -\infty.\]
+\end{example}
+
+Let us look at a more involved example.
+\begin{example}
+    Going slightly into the analytic world - let $X$ be a complex surface that has the same Betti numbers as $\Cbb P^{2}$ \textbf{but is not isomorphic} to $\Cbb P^2$. Consider the short exact sequence of sheaves
+    \[0 \to \Zbb \to \mathcal{O}_X \to \mathcal{O}^*_X \to 0\]
+    which induces a long exact sequence
+    \[... \to H^1(X; \Zbb) \to H^1(X; \mathcal{O}_X) \xrightarrow{\phi} H^1(X; \mathcal{O}_X^*) \to H^2(X; \Zbb) \to ...\]
+    For somewhat complicated reasons, $X$ has a Kahler structure, and thus by Hodge symmetry $H^1(X, \mathcal{O}_X)$ and $H^2(X, \mathcal{O}_X)$ are both $0$. Thus, one finds that the image of $\phi$ (the Neron-Severi group) has rank $1$, so \textbf{modulo torsion}, $K_X$ is the multiple of a generator, and $K_X$ is either positive or negative. If $K_X$ is negative, it is a theorem of Hirzeburch and Kodaira that $X$ is isomorphic to $\Cbb P^2$, it follows that $K_X$ is positive, and hence we have that $\kappa(X) = \dim(X) = 2$.\\
+
+    $X$ is an example of complex surface of general type of minimal topological Euler characteristics (by the virtue of the Bogomolov-Miyaoka-Yau Inequality). $X$ is called a \textbf{fake projective plane}.
+\end{example}
+
+Here we state two preliminary facts that about Kodaira dimensions that we will need for surfaces later, but we will not be proving them here.
+
+\begin{lemma}[Kodaira's Lemma]
+    Let $S$ be a minimal model in dimension $2$, then $\kappa(S) = 2$ if and only if $\kappa_S^2 > 0$.
+\end{lemma}
+
+\begin{proposition}[Non-negativity of $c_2$]
+    Let $S$ be a minimal model in dimension $2$ with $\kappa(S) \leq 0$ (in fact the condition on $\kappa(S)$ is not necessary), then $\chi(\mathcal{O}_S) \geq 0$.
+\end{proposition}
+
+% \begin{proof}
+    
+% \end{proof}
+
+
+
+\subsection{The Hard Dichotomy Theorem}
+
+Now we state the \textbf{Hard Dichotomy Theorem} (HDT) is as follows.
+\begin{theorem}[Hard Dichotomy Theorem]\label{thm::hard_dichotomy}
+    Let $S$ be a non-singular projective surface and consider its passage through the minimal model program, then $S$ becomes a minimal model if and only if $\kappa(S) \geq 0$.
+\end{theorem}
+
+One direction of the HDT (Theorem~\ref{thm::hard_dichotomy}) follows from the following theorem, which we will prove right here.
+\begin{theorem}
+    Let $\phi: S \to W$ be a Mori fibre space, then $H^0(S, mK_Sx) = 0$ for all $m > 0$.
+\end{theorem}
+
+\begin{proof}
+    Recall one characterization of Mori fiber space last time is that - All curves $C$ in the fibers of $\phi$ are numerically proporitional with $K_S \cdot C < 0$. Now, suppose $H^0(S, mK_S) \neq 0$ for some $m > 0$, then there exists an effective divisor $D \in |mK_S|$. Recall also that for an effective curve $D$ and $C$ is any curve not contained in the support of $D$, then $D \cdot C \geq 0$. Now choose a curve $C$ in the fiber of $\phi$ that is not contained in $D$, then one has
+    \[0 > K_S \cdot C \implies 0 > mK_S \cdot C = D \cdot C \geq 0, \]
+    which is a contradiction.
+\end{proof}
+
+The other direction of the HDT is more involved, which we extract out separately to the theorem:
+\begin{theorem}[Existence of an Effective Pluricanonical Divisor]
+    Let $S$ be a minimal model in dimension $2$, then $H^0(S, m K_S) \neq 0$ for some $m \in \Nbb$, and hence $\kappa(S) \geq 0$.
+\end{theorem}
+
+\begin{proof}[Proof Sketch]
+Suppose for contradiction that $\kappa(S) = -\infty$. One uses the following lemma:
+\begin{lemma}\label{lem::nef_description_rationality}
+If $h^1(S, \mathcal{O}_S) = h^0(S, \mathcal{O}_S(2K_S)) = 0$, then $K_S$ is not nef.
+\end{lemma}
+Since $K_S$ is nef by definition and $\kappa(S) = -\infty$, we must have that $h^0(S, \mathcal{O}_S(2K_S)) = 0$ and $h^1(S, \mathcal{O}_S) \neq 0$. By Serre duality and the non-negativeness of $c_2$, one has that
+\[\chi(\mathcal{O}_S) = 1 - h^1(S, \mathcal{O}_S) + h^0(S, \mathcal{O}_S(K_S)) = 1 - h^1(S, \mathcal{O}_S) \geq 0, \]
+and hence $h^1(S, \mathcal{O}_S) = 1$.\\
+
+Now take $\alpha: S \to A$ to be the \textbf{Albanese map} and $S \xrightarrow{\alpha} C \to A$ its \textbf{Stein factorization}.\\
+
+\textbf{Claim:} Actually, $A$ and $C$ are both elliptic curves.
+In the subcase where $h^1(S, \mathcal{O}_S) = 1$ and $h^0(S, \mathcal{O}_S(K_S)) = 0$. Indeed, the intuition is that the Albanese variety has dimension being the Hodge number $h^{1,0}$, which by Hodge symmetry is $h^{0,1}$, which is just $1$ here. A 1-dimensional abelian variety is an elliptic curve, and the Stein factorization is certainly not going to change that.\\
+
+The proof of this theorem now sits on a very technical lemma, which we will not prove:
+\begin{lemma}
+    Let $S$ be a non-singular projective surface with nef $K_S$ (ie. a minimal model) such that:
+    \begin{enumerate}
+        \item $\kappa(S) \leq 0$
+        \item $h^1(S, \mathcal{O}_S) = 1$
+        \item $h^0(S, \mathcal{O}_S(K_S))$.
+    \end{enumerate}
+    Let $\alpha: S \to C$ be as above and $F$ be a generic fiber of $\alpha$, then there exists an \textbf{elliptic fibration} $\beta: S \to B$ (that is - a morphism with connected fibers generally an elliptic curve and $B$ is non-singular projective) such that $\beta(F) = B$.
+\end{lemma}
+Now we look at this elliptic fibration $\beta: S \to B$, by the \textbf{canonical bundle formula} (Theorem 1-5-17 of \cite{Matsuki2002}) for an elliptic fibration, there exists some $m \in \Nbb$ and line bundle $\mathcal{K}$ on $B$ such that
+\[m K_S = \beta^*(\mathcal{K}).\]
+By the Adjunction formula, we take a fiber $F$ (as a curve) of $\alpha: S \to C$, then one has that
+\[m K_F = m (K_S + F)|_F = (mK_S + mF)|_{F} = \beta^* \mathcal{K}|_{F} \]
+is either trivial or of positive degree. This implies that $h^0(S, \mathcal{O}_S(dm K_S)) \geq 0$ for some $d > 0$, which is a contraction.
+\end{proof}
+
+% \begin{proof}[Proof of Lemma~\ref{lem::nef_description_rationality}]
+%     By Serre duality and the conditions here, one has that $h^2(S, \mathcal{O}_S) = h^0(S, \mathcal{O}_S(K_S)) = 0$. If $h^1(S, \mathcal{O}_S) = h^0(S, \mathcal{O}_S(2K_S)) = 0$, then Riemann-Roch theorem gives that
+%     \[\chi(\mathcal{O}_S) = h^0(S, \mathcal{O}_S) - h^1(S, \mathcal{O}_S) + h^2(S, \mathcal{O}_S) = h^0(S, \mathcal{O}_S) = 1.\]
+%     Moreover ... \mattie{just see \cite{Matsuki2002}}
+% \end{proof}
+
+\subsection{The Abundance Theorem}
+
+\begin{theorem}[Abundance Theorem]
+    Let $S$ be a minimal model, then $|m K_S|$ is base point free for \textbf{sufficiently divisble and large} $m \in \Nbb$.
+\end{theorem}
+
+Indeed, by the Hard Dichotomy Theorem, it suffices for us to break this into 3 cases:
+\begin{enumerate}
+    \item $\kappa(S) = 0$.
+    \item $\kappa(S) = 1$.
+    \item $\kappa(S) = 2$.
+\end{enumerate}
+
+\textbf{The Case for $\kappa(S) = 0$:} 
+In this case, since $K_S \cdot K_S = 0$ (as the Kodaira dimension is $< 2$), one has that
+\[\chi(O_S) = \frac{c_2}{12}.\]
+From here one has that by Serre duality and nonvanishing of $c_2$
+\[\chi(O_S) = 1 - h^1(S, \mathcal{O}_S) + h^0(S, \mathcal{O}_S(K_S)) \geq 0.\]
+The assertion that $m K_S$ is basepoint free for $\kappa(S) = 0$ is equivalent to saying $m K_S \sim 0$ for some $m \in \Nbb$. The proof now proceeds by seeing that there are only 5 possibilities here and resolve case by case. There are only 5 because $\kappa(S) = 0$, so $h^0(S, \mathcal{O}_S(K_S)) \leq 1$ (based on how Kodaira dimension is defined).
+\begin{enumerate}
+    \item $h^1(S, \mathcal{O}_S) = 0$ and $h^0(S, \mathcal{O}_S(K_S)) = 1$, which leads to a K3 surface.
+    \item $h^1(S, \mathcal{O}_S) = 0$ and $h^0(S, \mathcal{O}_S(K_S)) = 0$, which leads to an Enriques surface.
+    \item $h^1(S, \mathcal{O}_S) = 2$ and $h^0(S, \mathcal{O}_S(K_S)) = 1$, which leads to an Abelian surface.
+    \item $h^1(S, \mathcal{O}_S) = 1$ and $h^0(S, \mathcal{O}_S(K_S)) = 0$, which leads to a bielliptic surface.
+    \item $h^1(S, \mathcal{O}_S) = 1$ and $h^0(S, \mathcal{O}_S(K_S)) = 1$, which turns out there are no such surfaces.
+\end{enumerate}
+% \[\includegraphics[width=\linewidth]{classification.png}\]
+
+\textbf{The Case for $\kappa(S) = 1$}
+Since $\kappa(S) = 1$, there exists $m$ such that $\Phi_{|mK_S|}$'s image has dimension $1$. We decompose
+\[|mK_S| = M + F\]
+into the movable part $M$ and the fixed part $F$. Since $\kappa(S) = 1$, Kodaira's lemma tells us that $K_S^2 = 0$, and hence
+\[0 = K_S^2 = (M + F)^2 \geq M \cdot (M + F) \geq M^2 \geq 0.\]
+This implies that $M^2 = M \cdot F = F^2 = 0$ (as they are all non-negative). The proof then follows by adopting a similar argument to that of the Base Point Freeness Theorem from last lecture.\\
+
+\textbf{The Case for $\kappa(S) = 2$}
+
+\begin{proposition}\label{prop::kappa_S=2}
+    Let $S$ be a minimal model in dimension $2$ with $\kappa(S) = 2$, there exists a birational morphism $\Phi: S \to S_{\operatorname{can}}$, where $S_{\operatorname{can}}$ is a normal projective surface, such that:
+    \begin{itemize}
+        \item (i) For any curve $C \subset S$, $\Phi(C) = \operatorname{pt}$ if and only if $K_S \cdot C = 0$.
+        \item $\mathcal{O}_S(K_S) = \Phi^* \mathcal{K}$ for some line bundle $\mathcal{K}$ on $S_{\operatorname{can}}$.
+    \end{itemize}
+    This is what is called a \textbf{canonical model} and the map $\Phi$ is an example of a \textbf{Iitaka fibration}. In fact, $\mathcal{K}$ can be identified with $\mathcal{O}_{S_{can}}(K_{S_{can}})$.
+\end{proposition}
+
+From here, we use $\mathcal{K}$ on $S_{\operatorname{can}}$. Since $\mathcal{O}_S(K_S) = \Phi^*(\mathcal{K})$ and $\Phi$ is birational, one has that
+\[\mathcal{K}^2 = (\Phi^*(\mathcal{K}))^2 = K_S^2 > 0,\]
+where in last inequality follows from Kodaira's lemma. Now let $D \subset S_{\operatorname{can}}$ and take an irreducible component $C$ of $\Phi^{-1}(D)$ that surjects onto $D$. One then has that
+\[\mathcal{K} \cdot D = \mathcal{K} \cdot \Phi_* C = \Phi^* \mathcal{K} \cdot C = K_S \cdot C > 0\]
+since $\Phi(C)$ is not a point and $K_S$ is nef. Thus, by what is called the \textbf{Nakai-Moishezon criterion}, $\mathcal{K}$ is ample, so for sufficiently high $m$, $|m K_S| = |m \Phi^* \mathcal{K}| = |\Phi^* m \mathcal{K}|$ is basepoint free.
+
+\begin{proof}[Proof of Proposition~\ref{prop::kappa_S=2}]
+The proof proceeds in the following steps:
+\begin{enumerate}
+    \item If such $\Phi$ exists, what curves are supposed to be contracted?
+    \item These curves can actually be contracted, using an argument similar to the proof of the CCC (Castelnuovo's Contractibility criterion for $(-1)$-curves.
+\end{enumerate}
+In this case it turns out we are contracting some notable $(-2)$-curves.
+
+\begin{theorem}\label{thm::ade}
+Let $S$ be a minimal model in dimension $2$ with $\kappa(S) = 2$. Then
+\begin{enumerate}
+    \item There exists only finitely many curves $C$ such that $K_S \cdot C = 0$.
+    \item For any (irreducible and reduced) curve $C$ such that $K_S \cdot C = 0$, we have that $C \cong \Pbb^1$ and $C^2 = -2$ (ie. it is a $(-2)$-curve).
+    \item Let $K$ be a connected component of $\bigcup_{C; K_S \cdot C = 0} C$. The dual graph of $K$ has vertices being the curves and an edge (with data) for intersection. Here, the dual graph has to fall into an ADE classification, ie. it is of the form:
+\[\includegraphics[width=0.7\textwidth]{Figures/ade.png}\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm::ade}]
+For (1), by basepoint freeness, we can choose $m$ such that we can decompose $|mK_S| = |M| + F$ into its \textbf{movable} and \textbf{fixed} parts. This is done such that the map $\Phi_{|M|}: S --> T$ is a birational morphism defined outside of $Z \subset S$, where $Z$ is a fixed locus of $|M|$. If $K_S \cdot C = 0$, it has to be the case that either $C \subset F$ or $C \cap Z = \emptyset$ and $\Phi_{|M|}(C) = *$.\\
+
+For (2), since $\kappa(S) = 2$, one has that $K_S^2 > 0$. If $K_S \cdot C = 0$, the Hodge index theorem implies that $C^2 < 0$. Then we have that, by the arithmetic genus formula:
+\[0 \leq h^1(C, \mathcal{O}_C) = \frac{1}{2}(K_S + C) \cdot C + 1 < 1.\]
+This shows that $h^1(C, \mathcal{O}_C) = 0$ and hence $C \cong \Pbb^1$. $\frac{1}{2}(K_S + C) \cdot C + 1 = 0$ implies $C^2 = -2$.\\
+
+For (3), write the connected component $K$ as $\sum e_i E_i$. We have that $K_S \cdot \sum e_i E_i = 0$, so the Hodge index theorem implies $(\sum e_i E_i)^2 < 0$. One then uses this inequality, and the fact that $E_i^2 = -2$, to show that the following list of subgraphs \textbf{cannot appear} in the dual graph:
+\[\includegraphics[width=\textwidth]{Figures/ade_dual.png}\]
+Note here there is a single node labeled 2 that should be linked to the node labeled 4 in $\Tilde{E}_8$, but it was truncated off the picture. This will imply that the ADE graphs are the only ones that appear.
+\end{proof}
+
+The proof of Proposition~\ref{prop::kappa_S=2} then proceeds to show that such curves can be procedurally contracted.\\
+
+For each of the ADE type curves above, one can check that the associated intersection form $(I_{ij}) \coloneqq (E_i \cdot E_j)$ is negative definite, and the entries of $(I_{ij})^{-1}$ is all non-positive. Fx a very ample divisor, if we want to solve for $a_i$'s in
+\[\{(M \coloneqq (A + \sum a_i E_i)) \cdot E_j = 0\}\]
+we have a unique solution $\{a_i\}$ of positive rational numbers. Replacing by a positive multiple if necessary, $a_i$'s are natural numbers. This divisor $M$ will then satisfy:
+\begin{enumerate}
+    \item M is nef.
+    \item For any curve $C$, $M \cdot C = 0 \iff C = E_j$.
+\end{enumerate}
+Furthermore, one can check that $|M|$ is basepoint free, and a general property of Stein factorization (in Proposition 1-2-16 of \cite{Matsuki2002}) shows that the map
+\[\Psi: \Phi_{|mM|}: S \to T\]
+contracts the curves $E_j$'s above exactly.\\
+
+\textbf{Step 3}: we work through to piece this component by component, since the contraction argument given above is local.\\
+
+\textbf{Step 4}: If we replace $A$ with $A' \coloneqq K_S + A$, the contraction above still works fine with an associated $M'$, one has from the Stein factorization argument that
+\[\mathcal{O}_S(M') = \Phi^* \mathcal{L}' \text{ and } \mathcal{O}_S(M) = \Phi^*(\mathcal{L})\]
+for two choices of line bundles. From here, we define $\mathcal{K} = \mathcal{L}' \otimes \mathcal{L}^{-1}$
+\[\mathcal{O}_S(K_S) = \mathcal{O}_S(M' - M) = \Phi^* \mathcal{K}.\]
+\end{proof}
+
+
+\subsection{Basic Properties of Canonical Models}
+
+The Iitaka fibration for $\kappa(S) = 2$ given goes more generally to the following. Let $S$ be a minimal model, then the Abundance theorem implies that $|m K_S|$ is basepoint free for sufficiently divisible and large $m$, and we obtain a map  
+\[\Phi = \Phi_{|mK_S|}: S \to S_{\operatorname{can}}\]
+
+\begin{definition}
+$S_{\operatorname{can}}$ is called the \textbf{canonical model}. One can check that $\Phi$ satisfies the following four properties:
+\begin{enumerate}
+    \item $\Phi: S \to S_{\operatorname{can}}$ is a morphism with connected fibers to a normal projective variety $S_{\operatorname{can}}$
+    \item For any curve $C \subset S$, one has $\Phi(C) = \text{pt}$ if and only if $K_S \cdot C = 0$.
+    \item $\mathcal{O}_S(m K_S) = \Phi^* \mathcal{K}$ for some ample line bundle $\mathcal{K}$ on $S_{\operatorname{can}}$.
+    \item $\kappa(S) = \dim \operatorname{S}_{\operatorname{can}}$.
+\end{enumerate}
+Property (1) and (2) characterize the map $\Phi$, and we call $\Phi: S \to S_{\operatorname{can}}$ an \textbf{Iitaka fibration} of $S$ to its canonical model.
+\end{definition}
+
+\begin{remark}
+Furthermore, one can actually construct $S_{\operatorname{can}}$ has $\operatorname{Proj}(R)$ where $R$ is the graded $\Cbb$-algebra $\bigoplus_{m \geq 0} H^0(S, \mathcal{O}_S(m K_S))$.
+\end{remark}
+
+\textbf{Summary:}
+\begin{enumerate}
+    \item If $\kappa(S) = 0$ or $2$, one has $K_S = \Phi^* K_{S_{\operatorname{can}}}$.
+    \item If $\kappa(S) = 1$, one has an equality of $\Qbb$-divisors with
+    \[K_S = \Phi^*(\underbrace{K_{S_{\operatorname{can}}} + A + B}_{\text{the ample (log) canonical divisor}}).\]
+    where  $A = (R^1 \Phi_* \mathcal{O}_S)^{v}$ is ample or torsion, and $B$ is $\sum_i \frac{m_i -1}{m_i} p_i$ is the boundary divisor arising from the canonical bundle formula.
+\end{enumerate}
+
+
+\subsection{Supplementary Material: Algebraic Geometry Reminders}
+
+This section contains some general algebraic geometry tools used in the main lecture.
+\begin{proposition}
+    For a divisor $D$ on a smooth projective (complex) variety $X$, and $L$ the associated line bundle:
+    \begin{itemize}
+        \item Every non-zero global section of $L$ associates to an effective divisor linearly equivalent to $D$.
+        \item Conversely, every effective divisor linearly equivalent to $D$ is the zero divisor of a global section of $L$.
+        \item Two different sections $s, s'$ have the same zero divisor if and only if $s =  \lambda s'$ for some non-zero $\lambda \in \Cbb$.
+    \end{itemize}
+\end{proposition}
+
+\begin{definition}
+    A complete linear system $|D|$ of $D$ is the set of all effective divisors linearly equivalent to $D$. This might be emoty.
+\end{definition}
+
+In light of the proposition, one has a bijection
+\[|D| \cong \Pbb(\Gamma(X, \mathcal{O}_X(D))),\]
+and we use the RHS to define the complete linear system $|L|$ associated to a line bundle $L$. A subspace of $|L|$ is $|V| = \Pbb(V)$ for a vector bundspace $V \subseteq \Pbb(V)$, such subspace is called a \textbf{linear system} with respect to $L$. For a linear system $|V|$ specified by $V$, choose basis $s_0, ..., s_r$ of $V$, then there is a \textbf{rational map} that is concretely given by
+\[\varphi_{|V|}: X \setminus \operatorname{Bs}(|V|) \to \Pbb^r, x \mapsto [s_0(x), ..., s_r(x)],\]
+where $\operatorname{Bs}(|V|)$ is the locus where $s_i(x)$'s are all zero.
+
+
+\begin{theorem}[The Hodge Index Theorem, Hartshorne Theorem V.1.9 \cite{Hartshorne}]
+Let $H$ be an ample divisor on a surface $X$ and let $D$ be a divisor such that $D$ is not numerically equivalent to $0$. Then
+\[D \cdot H = 0 \implies D^2 < 0.\]
+In particular, if a non-zero divisor $E$ has $D' \cdot E = 0$ for some $D'$ such that $(D')^2 > 0$, then $E^2 < 0$.
+\end{theorem}
+
+\begin{theorem}[Adjunction Formula, Hartshorne Proposition II.8.20 \cite{Hartshorne}]
+    Let $F$ be a non-singular curve on a non-singular surface, then
+    \[\mathcal{O}_F(K_F) = \mathcal{O}_S(K_S + F)|_{F}.\]
+    More generally. let $Y$ be a non-singular variety of codimension $1$ in a non-singular variety $X$ over an algebraically closed field $k$. Then $K_Y \cong K_X \otimes \mathcal{L} \otimes \mathcal{O}_Y$ (tensor here really means sum, $\mathcal{L}$ is the associated invertble sheaf on $X$ for $Y$ as a divisor)
+\end{theorem}
+
+\begin{lemma}
+    $K_S^2$ is the same as $c_1^2$, $c_2$ is the topolgical Euler characteristic. Noether's formula asserts that
+    \[\chi(\mathcal{O}_S) = \frac{c_1^2 + c_2}{12}.\]
+\end{lemma}
+
+\begin{theorem}[The Albanese Map]
+    Let $S$ be a non-singular projective variety. There exists an abelian variety $A$ and a map $\alpha: S \to A$ called the \textbf{Albanese map} such that - for any map $f: S \to T$ into another abelian variety $T$, $f$ factors uniquely through $A$, ie.
+    % https://q.uiver.app/#q=WzAsMyxbMCwwLCJTIl0sWzAsMSwiQSJdLFsxLDAsIlQiXSxbMCwxLCJcXGFscGhhIiwyXSxbMCwyLCJmIl0sWzEsMiwiXFxleGlzdHMhIiwyXV0=
+\[\begin{tikzcd}
+	S & T \\
+	A
+	\arrow["f", from=1-1, to=1-2]
+	\arrow["\alpha"', from=1-1, to=2-1]
+	\arrow["{\exists!}"', from=2-1, to=1-2]
+\end{tikzcd}\]
+Furthermore, $\alpha$ gives a canonical isomorphism $\alpha^*: H^0(A, \Omega^1_A) \xhookrightarrow{\sim} H^0(S, \Omega^1_S)$.
+\end{theorem}
+
+\begin{theorem}[The Stein Factorization (1-2-16 of \cite{Matsuki2002}, III.11.5 of Hartshorne \cite{Hartshorne})]
+    Let $f: X \to Y$ be a projective map of Noetherian schemes. Then we can factor:
+    % https://q.uiver.app/#q=WzAsMyxbMCwwLCJYIl0sWzEsMSwiWSciXSxbMiwwLCJZIl0sWzAsMiwiZiJdLFswLDEsImYnIiwyXSxbMSwyLCJnIiwyXV0=
+\[\begin{tikzcd}
+	X && Y \\
+	& {Y'}
+	\arrow["f", from=1-1, to=1-3]
+	\arrow["{f'}"', from=1-1, to=2-2]
+	\arrow["g"', from=2-2, to=1-3]
+\end{tikzcd}\]
+such that $f'$ is projective with connected fibers and $g$ is a finite morphism of schemes.
+\end{theorem}
+
+\newpage
+\section{Lecture October 3rd (by Chase Bender)}
+
+Today we will be talking about the \textbf{Enriques-Kodaira Classification of Surfaces}. After that, we will talk about birational relationships between two different minimal models or Mori fibre spaces.
+
+\subsection{Enriques-Kodaira Classification of Surfaces}
+
+\begin{theorem}
+    Let $S$ be a non-singular projective surface over $\Cbb$ with data of:
+    \begin{itemize}
+        \item $\kappa(S) = \dim(S_{\operatorname{can}})$ as the \textbf{Kodaira dimension}.
+        \item $\rho_g(S) = h^0(S, \mathcal{O}_S(K_S))$ as the \textbf{geometric genus}.
+        \item $q(S) = h^1(S, \mathcal{O}_S)$ as the \textbf{irregularity}.
+    \end{itemize}
+    The following table determines a ``\textbf{nice}" birational representative of $S$ depending on $\kappa, \rho_g,$ and $q$:
+\begin{center}
+\begin{tabular}{||c c c c||} 
+ \hline
+ $\kappa$ & $\rho_g$ & $q$ & Birational Equivalence \\ [0.5ex] 
+ \hline\hline
+ $-\infty$ & 0 & 0 & $\Pbb^2$ or $\Pbb^1 \times \Pbb^1$ (Rational Surfaces, $\rho_g(\Pbb^1) = 0$) \\ 
+ \hline
+ $-\infty$ & 0 & $> 0$ & $\Pbb^1 \times C$ where $\rho_g(C) = q(S)$ \\
+ \hline
+ 0 & 1 & 0 & K3 Surface (by definition) \\
+ \hline
+ 0 & 0 & 0 & Enriques Surface (There is a 2-to-1 cover by a K3) \\
+ \hline
+ 0 & 1 & 2 & Abelian Surface \\
+ \hline
+ 0 & 0 & 1 & bielliptic surface (an n-to-1 quotient of $C_1 \times C_2$, $C_i$ elliptic curve) \\
+  \hline
+ 1 & $\geq 0$ & $\geq 0$ & elliptic surface \\
+ \hline
+ 2 & $\geq 0$ & $\geq 0$ & General Type (by definition) \\ [1ex] 
+ \hline
+\end{tabular}
+\end{center}
+\end{theorem}
+
+\begin{remark}
+    The \textbf{arithmetic genus} is $(-1)^k (1 - \chi(\mathcal{O}_S))$.
+\end{remark}
+
+Let us try to get a bit into the proof, which we will omit some details due to time.
+\begin{proof}
+We take our surface $S$ and sends it through the \textbf{minimal model program}. This will give us either:
+\begin{enumerate}
+    \item A Mori-Fiber space $S \to S_{\operatorname{mori}} \to W$ where $S_{\operatorname{mori}} \to W$ is a \textbf{Mori-Fiber space} and $S \to S_{\operatorname{mori}}$ is a \textbf{sequence of blow-downs}.
+    \item A minimal model $S \to S_{\operatorname{min}}$, where the map is a \textbf{sequence of blow-downs}.
+\end{enumerate}
+By the \textbf{Hard Dichotomy Theorem} in last lecture, we get a Mori-Fiber space exactly when $\kappa(S) = -\infty$ and a minimal model exactly when $\kappa(S) \geq 0$.\\
+
+\textbf{Case 1:} $\kappa(S) = -\infty$. In this case, we look at the dimension of $W$.
+\begin{itemize}
+    \item If $\dim(W) = 0$, then we evidently have $S_{\operatorname{mori}} \to W = \{pt\}$ is just $\Pbb^2 \to \operatorname{pt}$. This gives us the first case in the table.
+    \item If $\dim(W) = 1$, then we have $S_{\operatorname{mori}} \to C$ where $C$ is some curve, and this is a $\Pbb^1$-bundle. We have a birational map of the form
+% https://q.uiver.app/#q=WzAsNCxbMCwwLCJTX3tcXG9wZXJhdG9ybmFtZXttb3JpfX0iXSxbMiwwLCJcXFBiYl4xIFxcdGltZXMgQyJdLFswLDEsIkMiXSxbMiwxLCJDIl0sWzAsMSwiIiwwLHsic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoiZGFzaGVkIn19fV0sWzAsMl0sWzEsM10sWzIsMywiPSIsMl1d
+\[\begin{tikzcd}
+	{S_{\operatorname{mori}}} && {\Pbb^1 \times C} \\
+	C && C
+	\arrow[dashed, from=1-1, to=1-3]
+	\arrow[from=1-1, to=2-1]
+	\arrow[from=1-3, to=2-3]
+	\arrow["{=}"', from=2-1, to=2-3]
+\end{tikzcd}\]
+A \textbf{Kunneth formula} calculation on $\Pbb^1 \times C$ tells us that $q(S_{\operatorname{mori}}) = \rho_g(C)$. 
+
+    \item $\dim(W)$ cannot be $\geq 2$ as the Mori-Fiber space goes down in dimensions.
+\end{itemize}
+
+\textbf{Case 2:} $\kappa(S) \geq 0$. Here we have a minimal model $S \to S_{min}$. By the \textbf{Abundance Theorem}, we have that for $m >> 0$ anf sufficiently divisble, $|m K_{S_{min}}|$ is basepoint free, and we have a morphism to the canonical model:
+\[\Phi: S_{\operatorname{min}} \to S_{\operatorname{can}}\]
+\begin{itemize}
+    \item If $\dim (S_{can}) = 2$, we get a surface of general type (by its definition)
+    \item If $\dim (S_{can}) = 1$, we have a Iitaka fibration $\Phi: S_{\operatorname{min}} \to S_{\operatorname{can}}$. Let $F$ be the generic fiber, and we have that
+    \[\rho_a(F) = (K_{S_{min}} + F) \cdot F + 1 = K_{S_{min}} \cdot F + F^2 + 1.\]
+    Now $F^2 = 0$ because the self intersection of a fiber is zero (due the numerical proportionality constraint in a minimal model), and since $F$ is being contracted, we also have that $K_{S_{min}} \cdot F = 0$, thus we have that
+    \[\rho_a(F) = 1.\]
+    \textbf{General Fact:} If the general fiber $F$ is non-singular, then $\rho_a(F) = \rho_g(F)$.\\
+    Thus, the geometric genus of $F$ is $1$, so $F$ is elliptic. This shows by definition that $S_{\operatorname{min}}$ is an \textbf{elliptic surface}.
+    \item If $\dim (S_{can}) = 0$ (ie. Kodaira dimension is $0$), by the \textbf{non-negativity of $c_2$} (and $\chi(\mathcal{O}_S)$, see last lecture), we have that
+    \[\kappa(S) = 0 \implies \chi(\mathcal{O}_S) \geq 0.\]
+    We can expand the Euler characteristic and Serre duality tell us that
+    \[\chi(O_S) = h^0(\mathcal{O}_S) - h^1(\mathcal{O}_S) + h^2(\mathcal{O}_S) = h^0(\mathcal{O}_S) - q(S) + \rho_g(S) \geq 0.\]
+    Checking \textbf{numerically}, we only have the following possibilities:
+    \[(q(S), \rho_g(S)) \in \{(1,0), (0,0), (1,2), (0,1), (1,1)\}\]
+    where we saw from last time $(1,1)$ was not possible and the other 4 cases gives the desired classification.
+\end{itemize}
+\end{proof}
+
+\subsection{Birational Relations and Sarkisov Factorization}
+
+Suppose we have two birational surfaces $S, S'$ which are either both minimal models or Mori fibre spaces, we would like to discuss the relationship between them. We will inquire the following theorem to aid us.
+\begin{theorem}[The Zariski Factorization Theorem]\label{thm::zft}
+    If we have a birational map of surfaces (no need to be minimal or Mori fibre spaces) $\Phi: S \dashrightarrow S'$, then there is a factorization
+% https://q.uiver.app/#q=WzAsMyxbMCwxLCJTIl0sWzIsMSwiUyciXSxbMSwwLCJYIl0sWzIsMCwiXFxzaWdtYSIsMl0sWzIsMSwiXFxzaWdtYSciXSxbMCwxLCJcXFBoaSIsMix7InN0eWxlIjp7ImJvZHkiOnsibmFtZSI6ImRhc2hlZCJ9fX1dXQ==
+\[\begin{tikzcd}
+	& X \\
+	S && {S'}
+	\arrow["\sigma"', from=1-2, to=2-1]
+	\arrow["{\sigma'}", from=1-2, to=2-3]
+	\arrow["\Phi"', dashed, from=2-1, to=2-3]
+\end{tikzcd}\]
+where $\sigma, \sigma'$ are sequences of point blow-ups.
+\end{theorem}
+
+The proof of Zariski Factorization Theorem relies on the following proposition.
+\begin{proposition}[Resolution of Indeterminacy on Surfaces]
+    Suppose $f: X \dashrightarrow \Pbb^n$ is a rational map, then there exists a sequence
+    \[\Tilde{X} \coloneqq X_n \xrightarrow{\pi_n} X_{n-1} \to ... X_1 \xrightarrow{\pi_1} X_0 =: X\]
+    where each $\pi_i$ is a blow-up. Define $\pi$ as the composition of the $\pi_i$'s and define a rational map $\Tilde{f} \coloneqq f \circ \pi: \Tilde{X} \dashrightarrow \Pbb^n$. Then $\Tilde{f}$ is \textbf{in fact a morphism}, and we have that:
+% https://q.uiver.app/#q=WzAsMyxbMSwwLCJcXFRpbGRle1h9Il0sWzAsMSwiWCJdLFsyLDEsIlxcUGJiXm4gIl0sWzEsMiwiZiIsMCx7InN0eWxlIjp7ImJvZHkiOnsibmFtZSI6ImRhc2hlZCJ9fX1dLFswLDEsIlxccGkiLDJdLFswLDIsIlxcVGlsZGV7Zn0iXV0=
+\[\begin{tikzcd}
+	& {\Tilde{X}} \\
+	X && {\Pbb^n }
+	\arrow["\pi"', from=1-2, to=2-1]
+	\arrow["{\Tilde{f}}", from=1-2, to=2-3]
+	\arrow["f", dashed, from=2-1, to=2-3]
+\end{tikzcd}\]
+\end{proposition}
+
+\begin{proof}
+    Take a point $p \in X$. In some neighborhood of $p$, we can write $f$ as
+    \[f(x) = [f_0(x): ... : f_r(x)],\]
+    and the $f_i$'s are regular functions at $p$ (ie. $f_i \in \mathcal{O}_{X, p}$). Without loss of generality, we also have that $\operatorname{gcd}(f_0, ..., f_r) = 1$, because we can otherwise always remove said indeterminacy. From here, we can consider
+    \[\mathcal{H} \coloneqq \{\sum a_i f_i = 0\}.\]
+    Then $\mathcal{H}$ is irreducible and effective, anx we have that $\mathcal{H}^2 \geq 0$. Write the indeterminacy locus of $f$ as
+    \[\operatorname{Ind}(f) = \{p_1, ..., p_{\ell}\}\]
+    and then we have that $\operatorname{multi}_{p_i}(H) \geq 1$ (the multiplicity at each $p_i$ is at least $1$). Now take the blow-up
+    \[X_1 \xrightarrow{\pi_1} X \text{ at the point $p_1$}.\]
+    We then define
+    \[\Tilde{H} = \pi_1^* \mathcal{H} - \operatorname{multi}_p(H) \cdot H.\]
+    One can check that $\Tilde{H}^2 \geq 0$ and $\Tilde{H}^2 = H^2 - \operatorname{multi}_{p_i}(H)^2 < H^2$.\\
+
+    Call $H_1 = \Tilde{H}$. We keep inducting on $H_i$'s until $H_n^2 = 0$, which proves the proposition.
+\end{proof}
+
+We now prove Zariski's factorization theorem, which will also need the universal property of a point blow-up. This appeared in Section~\ref{sec::lec_2}, and we will recall it here.
+\begin{theorem}[Universal Property of a Blow-Up]\label{thm::univ_blow}
+    Let $f: X \to Y$ be a birational morphism and $C \subseteq X$ such that $f(C) = q \in Y$. If $\pi: Z \to Y$ is the blow-up of the point $q \in Y$, then we have the following factorization
+% https://q.uiver.app/#q=WzAsMyxbMSwwLCJaIl0sWzIsMSwiWSJdLFswLDEsIlgiXSxbMiwwLCJcXHBpXnstMX0gXFxjaXJjIGYiXSxbMCwxLCJcXHBpIl0sWzIsMSwiZiIsMl1d
+\[\begin{tikzcd}
+	& Z \\
+	X && Y
+	\arrow["\pi", from=1-2, to=2-3]
+	\arrow["{g = \pi^{-1} \circ f}", from=2-1, to=1-2]
+	\arrow["f"', from=2-1, to=2-3]
+\end{tikzcd}\]
+\end{theorem}
+
+Let $\rho(X)$ denote the Picard rank of $X$, one can check that $\rho(Z) = \rho(Y) + 1$ in Theorem~\ref{thm::univ_blow} above. This will imply that $f: X \to Y$, a birational morphism, is a composition of blow-ups.
+
+\begin{proof}[Proof of Theorem~\ref{thm::zft}]
+We get $\sigma$ from our proposition on resolving indeterminacies on surfaces. $\sigma'$ is $\Tilde{f}$ in the same proposition. Here one has that $(\sigma')^{-1} = \sigma^{-1} \circ \Phi^{-1}$, so $\sigma'$ is birational. Finally, the discussion of the universal property above shows that a birational morphism here is a composition of blow-ups.
+\end{proof}
+
+The Zariski factorization theorem is a good starting point, but instead of going up to a very high layer, we want to do a few blowups, until a certain height to understand what is happening at their heights. The pictorial goal is that we only have to pass through a certain number of surfaces when producing a birational map:
+\[\]
+
+\begin{definition}
+Let $S, S'$ be Mori fibre spaces with $S \to W$ and $S' \to W'$. Let $\Phi: S \dashrightarrow S'$ be a birational map.\\
+
+A \textbf{Sarkisov link of type I} is
+% https://q.uiver.app/#q=WzAsNCxbMCwxLCJTID0gXFxQYmJeMiJdLFswLDIsIlxcdGV4dHtwdH0iXSxbMiwwLCJTJyA9IFxcRmJiXzEiXSxbMiwxLCJcXFBiYl4xIl0sWzAsMV0sWzAsMiwiXFxQaGkgPSBcXHBpXnstMX0iLDAseyJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJkYXNoZWQifX19XSxbMiwzXV0=
+\[\begin{tikzcd}
+	&& {S' = \Fbb_1} \\
+	{S = \Pbb^2} && {\Pbb^1} \\
+	{\text{pt}}
+	\arrow[from=1-3, to=2-3]
+	\arrow["{\Phi = \pi^{-1}}", dashed, from=2-1, to=1-3]
+	\arrow[from=2-1, to=3-1]
+\end{tikzcd}\]
+where $S' = \Fbb_1$ is a blow-up of $\Pbb^2$.\\
+
+A \textbf{Sarkisov link of type II} is
+% https://q.uiver.app/#q=WzAsNSxbMSwwLCJYIl0sWzAsMSwiUyJdLFswLDIsIlciXSxbMiwxLCJTJyJdLFsyLDIsIlcnIl0sWzIsNCwiXFxzaW0iLDAseyJzdHlsZSI6eyJ0YWlsIjp7Im5hbWUiOiJhcnJvd2hlYWQifX19XSxbMSwyXSxbMyw0XSxbMCwxLCJcXHBpIiwyXSxbMCwzLCJcXHBpJyJdLFsxLDMsIlxcUGhpIiwwLHsic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoiZGFzaGVkIn19fV1d
+\[\begin{tikzcd}
+	& X \\
+	S && {S'} \\
+	W && {W'}
+	\arrow["\pi"', from=1-2, to=2-1]
+	\arrow["{\pi'}", from=1-2, to=2-3]
+	\arrow["\Phi", dashed, from=2-1, to=2-3]
+	\arrow[from=2-1, to=3-1]
+	\arrow[from=2-3, to=3-3]
+	\arrow["\sim", tail reversed, from=3-1, to=3-3]
+\end{tikzcd}\]
+where $\pi, \pi'$ are point blow-ups.\\
+
+A \textbf{Sarkisov link of type III} is
+% https://q.uiver.app/#q=WzAsNCxbMCwwLCJTID0gXFxGYmJeMSJdLFsyLDEsIlxcUGJiXjIiXSxbMCwyLCJcXFBiYl4xIl0sWzIsMywiXFx0ZXh0e3B0fSJdLFswLDFdLFswLDJdLFsxLDNdXQ==
+\[\begin{tikzcd}
+	{S = \Fbb^1} \\
+	&& {\Pbb^2} \\
+	{\Pbb^1} \\
+	&& {\text{pt}}
+	\arrow[from=1-1, to=2-3]
+	\arrow[from=1-1, to=3-1]
+	\arrow[from=2-3, to=4-3]
+\end{tikzcd}.\]
+
+A \textbf{Sarkisov link of type IV} is ``an exchange of rulings" of the form
+% https://q.uiver.app/#q=WzAsNCxbMCwwLCJTID0gXFxQYmJeMSBcXHRpbWVzIFxcUGJiXjEiXSxbMCwyLCJcXFBiYl4xIl0sWzIsMCwiUycgPSBcXFBiYl4xIFxcdGltZXMgXFxQYmJeMSJdLFsyLDIsIlxcUGJiXjEiXSxbMCwxLCJcXHBpXzEiLDJdLFswLDIsIj0iXSxbMiwzLCJcXHBpXzIiXV0=
+\[\begin{tikzcd}
+	{S = \Pbb^1 \times \Pbb^1} && {S' = \Pbb^1 \times \Pbb^1} \\
+	\\
+	{\Pbb^1} && {\Pbb^1}
+	\arrow["{=}", from=1-1, to=1-3]
+	\arrow["{\pi_1}"', from=1-1, to=3-1]
+	\arrow["{\pi_2}", from=1-3, to=3-3]
+\end{tikzcd}\]
+\end{definition}
+
+\begin{theorem}[The Sarkisov Factorization Theorem]
+Given a birational map of Mori fibre spaces
+% https://q.uiver.app/#q=WzAsNCxbMCwwLCJTIl0sWzIsMCwiUyciXSxbMCwxLCJXIl0sWzIsMSwiVyciXSxbMCwyXSxbMSwzXSxbMCwxLCJcXFBoaSIsMCx7InN0eWxlIjp7ImJvZHkiOnsibmFtZSI6ImRhc2hlZCJ9fX1dXQ==
+\[\begin{tikzcd}
+	S && {S'} \\
+	W && {W'}
+	\arrow["\Phi", dashed, from=1-1, to=1-3]
+	\arrow[from=1-1, to=2-1]
+	\arrow[from=1-3, to=2-3]
+\end{tikzcd}\]
+We can decompose $\Phi = \lambda_n \circ ... \circ \lambda_1$ where each $\lambda_i$ are \textbf{Sarkisov links}.
+\end{theorem}
+
+\begin{proof}[Proof Idea]
+The \textbf{Idea} of the proof is to associate to $\Phi$ a triple $(\mu, \lambda, e)$ called the \textbf{Sarkisov degree} of $\Phi$, where we want to find a link
+\[S \dashrightarrow_{\lambda_1} S\]
+such that $\Phi_1 = \Phi \circ \lambda_1^{-1}: S_1 \to S'$ has $(\mu_1, \lambda_1, e_1) < (\mu, \lambda, e)$ (ordered lexicographically). Here, roughly speeaking, 
+\begin{itemize}
+    \item $\mu$ is called the \textbf{quasi-effective threshold} $\frac{- \mathcal{H} \cdot F}{K_S \cdot F}$ where $F$ is the generic fiber class of $S \to W$ and $\mathcal{H}$ is the ``\textbf{homoloidal linear system associated to $\Phi$}".
+    \item $\lambda$ is the \textbf{maximal multiplicity} of $\mathcal{H}$ - that is we take the base locus $\operatorname{bs}(\mathcal{H})$ and find the maximal multiplicity of $\mathcal{H}$. If $\operatorname{bs}(\mathcal{H}) = \emptyset$, we say that $\lambda = 0$.
+    \item Finally, we refer to $e$ as the \textbf{number of ``crepant" exceptional divisors}. The idea is to use some Zariski factorization of $\Phi$
+% https://q.uiver.app/#q=WzAsMyxbMCwxLCJTIl0sWzEsMCwiWCJdLFsyLDEsIlMnIl0sWzEsMCwiXFxzaWdtYSJdLFsxLDIsIlxcc2lnbWEnIiwyXSxbMCwyLCJcXFBoaSIsMix7InN0eWxlIjp7ImJvZHkiOnsibmFtZSI6ImRhc2hlZCJ9fX1dXQ==
+\[\begin{tikzcd}
+	& X \\
+	S && {S'}
+	\arrow["\sigma", from=1-2, to=2-1]
+	\arrow["{\sigma'}"', from=1-2, to=2-3]
+	\arrow["\Phi"', dashed, from=2-1, to=2-3]
+\end{tikzcd}\]
+where $S, S'$ are associated with $\mathcal{H}$ and $\mathcal{H}'$ respectively. Now we take
+\[K_X = \sigma^* K_S = \sum a_k E_k \text{ and } \mathcal{H}_X = (\sigma')^* \mathcal{H}' - \sum b_k E_k.\]
+We say $E_k$ is \textbf{crepant} if $\frac{b_k}{a_k} = \lambda$.
+\end{itemize}
+Finally, the following flow-chart describes how to make the Sarkisov links: 
+\[\includegraphics[width=\linewidth]{Figures/sarkisov.png}\]
+The boxes in RED are the very technical and difficult details in the program.
+\end{proof}
+
+\newpage
+\section{Lecture October 10th, 2025 (by Jaziel Torres)}
+
+\subsection{Logarithmic Category}
+
+Today we will look at the concept of \textbf{logarithmic category}, which is supposed to generalize certain constructions we have seen in the minimal model program so far.
+\begin{definition}
+    A \textbf{log pair} is a pair $(X, D)$ where $X$ is a projective (normal) variety (not necessarily smooth) and $D$ a simple normal crossings divisor (SNC divisor) on $X$. In the log pair $(X, D)$, we call $D$ the \textbf{boundary divisor}. For us, a divisor is \textbf{SNC} if $D$ is locally (in the analytic sense, since we are over $\Cbb$) the vanishing set $\{x_1 x_2 ... x_r = 0\}$ for some coordinates.\\
+
+    For a log pair $(X, D)$, the \textbf{log canonical divisor} is $K_X + D$.
+\end{definition}
+
+\textbf{Motivation: } One motivation for us to study this is because we may wish to study ``open varieties" $U$ (which fits in a compactification $X$ whose ``boundary" $D$ should be boundary divisors in above, and $U = X \setminus D$). In this case, the canonical divisor is the top exterior power of the cotangent bundle/sheaf, and we see that $K_X + D = \bigwedge^n \Omega^1_X(\log D)$ where $\Omega^1_X(\log D)$ are the meromorphic 1-forms on $X$ with simple poles along $D$. Observe that $\Omega^1_X(\log D)$ is locally generated by terms of the form $\{\frac{dx_1}{x_1}, ..., \frac{dx_r}{x_r}, dx_{r+1}, ..., dx_n\}$ with respect to the simple normal crossings. This also gives a motivation for why we use the word ``log", as we can formally identify $dx_i/x_i$ notationally as $d \log x_i$.
+
+\begin{remark}
+We want the condition of simple normal crossing so that $\Omega^1_X(\log D)$ is locally free of finite rank.
+\end{remark}
+
+There is \textbf{Iitaka's Philosophy}, which asserts that there should be a 1-to-1 corresponds between
+\[\{\text{Theory or Theorem about $X$ based on $K_X$}\} \leftrightarrow \{\text{Theory or Theorem about $(X, D)$ based on $K_X + D$}\}. \]
+The right hand side is sometimes referred to as the \textbf{log(arithmic) category}. \\
+
+In particular, this suggests that we can do the log minimal model program (ie. MMP on open varieties). 
+\begin{remark}
+    The log category is more natural for adjunction on singular varieties. In the smooth case, one has
+    \[(K_X + D)|_{D} = K_D\]
+    There is a way to make sense of this on singular varieties as, with a correction term:
+    \[(K_X + D)|_D = K_D + \operatorname{Diff}_X(D).\]
+    Furthermore, most of the time $\operatorname{Diff}_X(D)$ is a $\Qbb$-divisor with coefficients in $[0, 1]$!
+\end{remark}
+
+Let us recall the main ingredients for MMPs for surfaces previously, which constitutes two theorems:
+\begin{enumerate}
+    \item The Cone Theorem.
+    \item The Contraction Theorem.
+\end{enumerate}
+which are proved based on the \textbf{rationality theorem}, \textbf{boundedness of denominator}, and \textbf{base point freeness}.
+
+\begin{definition}
+    We define the category $\mathfrak{C}$ of \textbf{log pairs} $(S, D)$ where $S$ is a smooth normal projective surface and $D$ is a simple normal crossing $\Qbb$-divisor with coefficients in $[0,1]$. The morphsims are $f: (S_1, D_1) \to (S_2, D_2)$ where $f^{-1}(D_2) \subseteq D_1$. This category $\mathfrak{C}$ is the category of log pairs on surfaces (not to be confused with the more informal name log category earlier).
+\end{definition}
+
+\begin{theorem}
+    These theorems mentioned above all hold on the category $\mathfrak{C}$.
+\end{theorem}
+
+\textbf{Problem:} There might be singularities when we pass through the analog of MMP on the log category, so $\mathfrak{C}$ is not closed under the MMP procedure.
+\begin{example}
+    Consider $Q = \{xy - z^2 = 0\} \subseteq \Pbb^3 = \operatorname{Proj} \Cbb[X, Y, Z, W]$. Take a general $H \in |\mathcal{O}_Q(4)|$ general so that $H$ is irreducible, smooth, and not through the vertex $p$ (which is the singular point of the cone $Q$). Here is a picture of $Q$:
+\[
+\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,300); %set diagram left start at 0, and has height of 300
+
+%Shape: Ellipse [id:dp24235787444241907] 
+\draw   (193,48) .. controls (193,36.95) and (208.67,28) .. (228,28) .. controls (247.33,28) and (263,36.95) .. (263,48) .. controls (263,59.05) and (247.33,68) .. (228,68) .. controls (208.67,68) and (193,59.05) .. (193,48) -- cycle ;
+%Shape: Ellipse [id:dp8010864292864109] 
+\draw   (194,173) .. controls (194,161.95) and (209.67,153) .. (229,153) .. controls (248.33,153) and (264,161.95) .. (264,173) .. controls (264,184.05) and (248.33,193) .. (229,193) .. controls (209.67,193) and (194,184.05) .. (194,173) -- cycle ;
+%Straight Lines [id:da894621178254175] 
+\draw    (196,59) -- (264,173) ;
+%Straight Lines [id:da09327702252150172] 
+\draw    (262,58) -- (194,173) ;
+
+% Text Node
+\draw (243,102.4) node [anchor=north west][inner sep=0.75pt]    {$p$};
+
+
+\end{tikzpicture}
+\]
+Now define $T$ as the relative Spec $\operatorname{Spec}_{\mathcal{O}_{\Qbb}}(\mathcal{O}_{\Qbb} \oplus \mathcal{O}_{\Qbb}(-2))$ and this defines a connected \ul{double cover of $Q$ ramified along $H$.} Since the ramificiation misses through the singular point, $T$ is locally just two copies of $Q$ locally, and locally it has a picture of the form (around the cone point):
+\[
+\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,300); %set diagram left start at 0, and has height of 300
+
+%Shape: Ellipse [id:dp24235787444241907] 
+\draw   (193,48) .. controls (193,36.95) and (208.67,28) .. (228,28) .. controls (247.33,28) and (263,36.95) .. (263,48) .. controls (263,59.05) and (247.33,68) .. (228,68) .. controls (208.67,68) and (193,59.05) .. (193,48) -- cycle ;
+%Shape: Ellipse [id:dp8010864292864109] 
+\draw   (194,173) .. controls (194,161.95) and (209.67,153) .. (229,153) .. controls (248.33,153) and (264,161.95) .. (264,173) .. controls (264,184.05) and (248.33,193) .. (229,193) .. controls (209.67,193) and (194,184.05) .. (194,173) -- cycle ;
+%Straight Lines [id:da894621178254175] 
+\draw    (196,59) -- (264,173) ;
+%Straight Lines [id:da09327702252150172] 
+\draw    (262,58) -- (194,173) ;
+%Shape: Free Drawing [id:dp13550278191175646] 
+\draw  [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,draw opacity=1 ][line width=3] [line join = round][line cap = round] (253,71.1) .. controls (243.75,80.35) and (232.7,98.1) .. (220,98.1) ;
+%Shape: Free Drawing [id:dp23227292620447848] 
+\draw  [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,draw opacity=1 ][line width=3] [line join = round][line cap = round] (221,132.1) .. controls (223.01,134.11) and (223.77,138.65) .. (225,141.1) .. controls (228.44,147.99) and (241.82,152.1) .. (249,152.1) ;
+%Shape: Ellipse [id:dp030656160825781376] 
+\draw   (382,20.66) .. controls (382,13.17) and (393.5,7.1) .. (407.7,7.1) .. controls (421.89,7.1) and (433.39,13.17) .. (433.39,20.66) .. controls (433.39,28.15) and (421.89,34.23) .. (407.7,34.23) .. controls (393.5,34.23) and (382,28.15) .. (382,20.66) -- cycle ;
+%Shape: Ellipse [id:dp9754854099774971] 
+\draw   (382.73,105.44) .. controls (382.73,97.95) and (394.24,91.87) .. (408.43,91.87) .. controls (422.62,91.87) and (434.13,97.95) .. (434.13,105.44) .. controls (434.13,112.93) and (422.62,119) .. (408.43,119) .. controls (394.24,119) and (382.73,112.93) .. (382.73,105.44) -- cycle ;
+%Straight Lines [id:da20996937697156415] 
+\draw    (384.2,28.12) -- (434.13,105.44) ;
+%Straight Lines [id:da3021680718000097] 
+\draw    (432.66,27.45) -- (382.73,105.44) ;
+%Shape: Ellipse [id:dp5704362057010033] 
+\draw   (382,155.66) .. controls (382,148.17) and (393.5,142.1) .. (407.7,142.1) .. controls (421.89,142.1) and (433.39,148.17) .. (433.39,155.66) .. controls (433.39,163.15) and (421.89,169.23) .. (407.7,169.23) .. controls (393.5,169.23) and (382,163.15) .. (382,155.66) -- cycle ;
+%Shape: Ellipse [id:dp4628901915602176] 
+\draw   (382.73,240.44) .. controls (382.73,232.95) and (394.24,226.87) .. (408.43,226.87) .. controls (422.62,226.87) and (434.13,232.95) .. (434.13,240.44) .. controls (434.13,247.93) and (422.62,254) .. (408.43,254) .. controls (394.24,254) and (382.73,247.93) .. (382.73,240.44) -- cycle ;
+%Straight Lines [id:da7068024555066356] 
+\draw    (384.2,163.12) -- (434.13,240.44) ;
+%Straight Lines [id:da601126832621802] 
+\draw    (432.66,162.45) -- (382.73,240.44) ;
+%Straight Lines [id:da45155661403595904] 
+\draw    (364.98,131.5) -- (283.98,130.68)(365.02,128.5) -- (284.01,127.68) ;
+\draw [shift={(276,129.1)}, rotate = 0.58] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+
+% Text Node
+\draw (243,102.4) node [anchor=north west][inner sep=0.75pt]    {$p$};
+% Text Node
+\draw (256,69) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,opacity=1 ] [align=left] {$\displaystyle H$};
+% Text Node
+\draw (216,259.4) node [anchor=north west][inner sep=0.75pt]  [font=\LARGE]  {$Q$};
+% Text Node
+\draw (396,259.4) node [anchor=north west][inner sep=0.75pt]  [font=\LARGE]  {$T$};
+
+
+\end{tikzpicture}
+\]
+Let $q_1, q_2$ be the preimage of $p$ on $T$. Let $S = \operatorname{Bl}_{\{q_1, q_2\}} T$ bee the blow up at those two points. In this case one can check in coordinates and realize that $S$ is a K3 surface! Now K3 surfaces are Calabi-Yau, which means that $K_S = 0$.\\
+
+Let $D_1$ and $D_2$ be the exceptional curves of the blow-up, and are $(-2)$-curves. Define $D = D_1 + D_2$ and now consider the log pair $(S, D)$.\\
+
+\textbf{Claim:} \ul{Passing $(S, D)$ through the MMP gives a singular variety.}\\
+
+Indeed, the log-canonical divisor in this case is $K_S + D = 0 + D = D$. The only \textbf{extremal rays} are 
+\[\Rbb_+[D_1] \text{ and } \Rbb_+[D_2]\]
+because the rest has to pair positively with $D$. Thus, after running log MMP on $(S, D)$, we will get $T$, which is clearly singular.
+\end{example}
+
+Now we pass along to a theorem. We will first state the theorem, and definition of relevant terms will be given later.
+\begin{theorem}\label{thm::log_MMP}
+Let $\mathfrak{D}$ be the category of log pairs $(S, D)$ with $S$ normal projective surface (not assuming smooth) and $D$ an SNC $\Qbb$-divisor with $[0,1]$-coefficients, and only \textbf{log terminal singularities}. $\mathfrak{D}$ is the smallest category containing $\mathfrak{C}$ in which Log MMP for surfaces works, ie:
+\begin{enumerate}
+    \item $\mathfrak{D}$ contains $\mathfrak{C}$.
+    \item $\mathfrak{D}$ is closed under MMP operations.
+    \item Any object in $\mathfrak{D}$ is obtained by some $\operatorname{MMP}$ steps applied to an object in $\mathfrak{C}$ (ie. the smallest sense).
+\end{enumerate}
+\end{theorem}
+
+We have not defined what \textbf{log terminal} means - this will be done later.
+
+\begin{definition}
+  For singular varieties, $\Qbb$-factorial means that any Weil divisor is some fractional multiple of a Cartier divisor.
+\end{definition}
+
+\begin{remark}
+    The proof of Theorem~\ref{thm::log_MMP} goes by showing that if one constructs another category $\mathfrak{D}' \coloneqq \mathfrak{D} + \Qbb$-factorial singularities (ie. allow both log-terminal and $\Qbb$-factorial singularities). Then one shows that $\mathfrak{D}'$ satisfies conditions (1) - (3) in the theorem and $\mathcal{D}' = \mathcal{D}$. The condition of $\Qbb$-factoriality is very special in the case of surfaces, and this is often built in as an assumption for higher dimensions.
+\end{remark}
+
+\begin{definition}
+    A pair $(S, D) \in \mathfrak{D}$ has \textbf{log terminal singularity} if:
+    \begin{enumerate}
+        \item $K_S + D$ is $\Qbb$-Cartier.
+        \item There exists a projective, birational morphism $f: V \to S$ where $V$ is smooth such that 
+        \[K_V + D_V = f^*(K_S + D) + \sum a_i E_i,\]
+        where $D_V$ is determined by the ramification formula and the $E_i$'s are on the exceptional locus. This formula holds by the ramification formula always. The condition is that we require $a_i > 0$ for all $i$.
+    \end{enumerate}
+\end{definition}
+
+\newpage
+\section{Lecture October 31st, 2025 (by Emma Dooley)}
+
+\subsection{The Minimal Model Program in Dimension $\geq 3$}
+Today we will start the discussion of the MMP in dimension $\geq 3$. In the lead up to this, we have talked about the MMP in dimension $2$. Our naive hope of a MMP in higher dimensions would be something of the form:
+\[\includegraphics[width=\linewidth]{Figures/mmp_3d.png}\]
+\textbf{Note/Typo:} On the left part next to ``$K_X$ nef?", the symbol $\mathfrak{T}$ should be $\mathcal{C}$.\\
+
+Here we give an overview of what we will be discussing next:\\
+
+(i) Recall in the MMP for dimension 2, we need the following 5 theorems to set-up the program:
+\begin{enumerate}
+    \item The Cone Theorem
+    \item The Contraction Theorem
+    \item Base-point Freeness
+    \item Rationality Theorem
+    \item Kodaira Vanishing Theorem
+\end{enumerate}
+These still hold in some extent, but we need to introduce \textbf{two new concepts} - \textbf{Singularities} and \textbf{Flips}.\\
+
+(ii) Basic properties of Mori Fibre Spaces (MFs) - including a notion of unirudedness.\\
+
+(iii) Basic properties of minimal models.\\
+
+(iv) Birational relations.\\
+
+For our purposes today, we will discuss on the issue with singularities (that is, when we take an extremal contraction in dimension $\geq 3$, we may lead to singular varities now)! To do this, we discuss:
+\begin{definition}
+    We define $\mathfrak{G}$ as the category of non-singular projective varieties. We let $\mathcal{C}$ be the category of normal projective varieties with only \ul{$\Qbb$-factorial and terminal singularities}. This was defined last lecture, but to refresh the memories:
+   \begin{enumerate}
+       \item Let $X$ be a normal variety of dimension $n$, then $X$ has only \ul{terminal singularities} if (a) $K_X$ is $\Qbb$-Cartier (ie. there exists $m \in \Nbb$ such that $m K_X$ is Cartier), (b) there is a projective birational morphism $f: V \to X$ from $V$ non-singular such that in the \textbf{ramification formula}, we have that
+       \[K_V = f^* K_X + \underbrace{\sum a_j E_j}_{\text{exceptional parts}}\]
+       such that $a_j > 0$ for all $j$. Here we can define $K_X$ because $X$ is normal and is away from co-dimension $2$.
+       \item Let $X$ be a normal variety of dimension $n$. We say $X$ has only \ul{$\Qbb$-factorial singularities} if every Weil divisor $D$ on $X$ is $\Qbb$-Cartier.
+   \end{enumerate} 
+\end{definition}
+
+\begin{remark}
+    Why are we working with only these singularities in mind? The reasons why are that:
+    \begin{itemize}
+        \item (i) The Basic theorems still hold.
+        \item (ii) Asking ``is the canonical divisor $K_X$ is still nef" is still a reasonable question.
+        \item (iii) $\mathcal{C}$ behaves nicely under extremal contractions.
+    \end{itemize}
+\end{remark}
+
+To elaborate on the last point:
+\begin{definition}
+Consider the map
+\[\phi: X \to Y\]
+which is a \textbf{birational contraction} of an \textbf{extremal ray} (with respect to $K_X$):
+\begin{itemize}
+    \item If $\operatorname{codim} \operatorname{Exc}(\phi) = 1$ (codimension of the exceptional locus is $1$), we call $\phi$ a ``divisorial contraction" and note that $Y \in \Ccal$.
+    \item If $\operatorname{codim} \operatorname{Exc}(\phi) \geq 2$ (we call $\phi$ a ``small/flipping contraction"). However, in this case $K_Y$ may not be $\Qbb$-Cartier (ie. we might have that $Y \notin \mathcal{C}$).
+\end{itemize}
+\end{definition}
+
+\subsection{Flipping Contractions}
+
+The obstacles for us now are these things known as ``small/flipping contractions". The solution to this is due to the existence of what are so-called flips.
+
+\begin{definition}
+    Let $\phi: X \to Y$ be a \textbf{small contraction} (with respect to an extremal ray). Suppose there is a commutative diagram 
+    % https://q.uiver.app/#q=WzAsMyxbMCwwLCJYIl0sWzEsMSwiWSJdLFsyLDAsIlheKyJdLFswLDEsIlxccGhpIiwyXSxbMiwxLCJcXHBoaV4rIl0sWzAsMiwiIiwwLHsic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoiZGFzaGVkIn19fV1d
+\[\begin{tikzcd}
+	X && {X^+} \\
+	& Y
+	\arrow[dashed, from=1-1, to=1-3]
+	\arrow["\phi"', from=1-1, to=2-2]
+	\arrow["{\phi^+}", from=1-3, to=2-2]
+\end{tikzcd}\]
+where $\phi^+$ is a small contraction from $X^+ \in \Ccal$ and $X \dashrightarrow X'$ is a rational map. Then $\phi^+$ is called a ``flip" of $\phi$.
+\end{definition}
+
+This is great for us because, if flips exist, after extremally contracting $X \to Y$ once, if $Y$ is not in $\Ccal$, we map to $Y^+$ to get another contraction going down.
+\begin{remark}
+    The bulk of MMP before 2006 was built assuming the existence of flips. This is stated as a conjecture in \cite{Matsuki2002}. However since now, in most cases we care about, the existence of flips are known to exist!
+\end{remark}
+
+If we assume the existence of flips, we can get some basic properties. As a consequence of the contraction theorem, one has that
+\begin{proposition}
+    $\operatorname{Div}_{\Qbb}(X) = \phi^* \operatorname{Div}_{\Qbb}(Y) \oplus \Qbb \cdot K_X$.
+\end{proposition}
+
+Furthermore:
+\begin{proposition}
+    If $\phi^+$ is small (which is true), then we also have that
+    \[\operatorname{Div}_{\Qbb}(X^+) = (\phi^+)^* \operatorname{Div}_{\Qbb}(Y) \oplus \Qbb \cdot K_{X^+}.\]
+    Since $X^+ \in \Ccal$, $Y \notin \Ccal$, $\phi^+$ is projective and no an isomorphism, one can show that there has to be a $\phi^+$-ample divisor on $X^+$ that is not $\phi^+$-trivial (in other words, it must be $K_{X^+}$).
+\end{proposition}
+
+Therefore, assuming the existence of flips, then
+\begin{corollary}
+    We can take
+    \[X^+ = \operatorname{Proj} \underbrace{\bigoplus_{m \geq 0} \phi_* \mathcal{O}_X(m K_X)}_{\text{relative canonical ring}}.\]
+    Furthermore, obtaining $\phi^+$ by the relative canonical ring shows uniqueness of flips (provided they exist).
+\end{corollary}
+
+In dimension 2, we know that our program can end because there is a decrease in Picard ranks. For flips however, another property we remark is that:
+\begin{proposition}
+    Flips preserve Picard rank.
+\end{proposition}
+
+The following is a conjecture but is known in many cases:
+\begin{conjecture}
+There is no infinite sequence of flips, ie. of the form:
+% https://q.uiver.app/#q=WzAsNixbMCwwLCJYID0gWF8wIl0sWzIsMCwiWF8wXisiXSxbMSwxLCJZXzAiXSxbMywwLCJYXzEiXSxbNCwxLCJZXzEiXSxbNSwwLCIuLi4iXSxbMCwxLCIiLDAseyJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJkYXNoZWQifX19XSxbMCwyLCJcXHBoaV8wIiwyXSxbMSwyLCJcXHBoaV8wXisiXSxbMSwzLCI9Il0sWzMsNCwiXFxwaGlfMSIsMl0sWzMsNSwiIiwwLHsic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoiZGFzaGVkIn19fV0sWzUsNCwiXFxwaGlfMV4rIl1d
+\[\begin{tikzcd}
+	{X = X_0} && {X_0^+} & {X_1} && {...} \\
+	& {Y_0} &&& {Y_1}
+	\arrow[dashed, from=1-1, to=1-3]
+	\arrow["{\phi_0}"', from=1-1, to=2-2]
+	\arrow["{=}", from=1-3, to=1-4]
+	\arrow["{\phi_0^+}", from=1-3, to=2-2]
+	\arrow[dashed, from=1-4, to=1-6]
+	\arrow["{\phi_1}"', from=1-4, to=2-5]
+	\arrow["{\phi_1^+}", from=1-6, to=2-5]
+\end{tikzcd}\]
+\end{conjecture}
+
+Let us now fill in the incomplete MMP at the beginning:
+\[\includegraphics[width=\linewidth]{Figures/mmp_correct.png}\]
+
+\begin{theorem}
+For dimension $\geq 3$, the MMP works in $\Ccal$ (modulo existence/termination of flips). Moreover, $\Ccal$ is the smallest category $\mathfrak{T}$ in which the MMP carries in the following sense:
+\begin{itemize}
+    \item $\Ccal$ contains $\mathfrak{G}$.
+    \item $\Ccal$ is closed under $\operatorname{MMP}$ operations.
+    \item Any object $X \in \Ccal$ is obtained from some object in $\Ccal$ through MMP.
+\end{itemize}
+\end{theorem}
+
+To clarify on the status of existence and termination of flips, we have:
+\begin{theorem}[Birkar-Cascini-Hacon-McKernan '06]
+    Let $X$ be a smooth projective variety over $k = \overline{k}$ (algebrically closed) of characteristic $0$, and suppose $K_X$ is big. Then
+    \[R_{K_X} = \bigoplus_{m \geq 0} H^0(m K_X)\]
+    is always finitely generated as a $k$-algebra. With this theorem, we can set
+    \[X^+ = \operatorname{Proj} R_{Y} = \operatorname{Proj} \bigoplus_{m \geq 0} \phi_* O(m K_X),\]
+    up to some other hypothesis not mentioned here.
+\end{theorem}
+
+\subsection{The Case for Mori Fibre Spaces}
+Let us also shed some light on Mori Fibre Spaces.
+\begin{definition}
+    The map $\phi: X \to Y$ is a Mori Fibre Space if it is a contraction of an extremal ray with $\dim Y < \dim X$.
+\end{definition}
+
+Contrary to the Hard Dichotomy Theorem (HDT) in dimension 2, we have the Easy Dichotomy Theorem (EDT):
+\begin{theorem}[Easy Dichotomy Theorem]
+    Assuming MMP in dimensions $n$, then the end result of the MMP, starting with $X \in \Ccal$, is a Mori Fibre Space if and only if there exists a non-empty Zariski open set $U \subset X$ such that for any $p \in U$, there is an irreducible curve $\Ccal$ through $p$ with $K_X \cdot \Ccal < 0$.
+\end{theorem}
+
+\begin{definition}
+    We say that $X$ is ``ruled/uni-ruled" if there exists a birational map $W \times \Pbb^1 \dashrightarrow X$ where $W$ has dimension $\dim X - 1$.
+\end{definition}
+
+We can in fact strengthen the Zariski open set in the EDT to the following:
+\begin{theorem}
+   Let $X$ be a Mori Fibre Space, then $X$ is covered by rational curves - meaning that, for any $p \in X$, there is a rational curve $C$ through $p$ such that $K_X \cdot C < 0$.
+\end{theorem}
+
+\newpage
+\section{Lecture November 7th, 2025 (by Emma Dooley)}
+
+\textbf{Basic Properties II and Birational Relations.}
+
+\subsection{Hard Dichotomy, Abundance, and Related Properties in Higher Dimensions}
+
+Let $\Ccal$ be the category of normal projective varieties with only $\Qbb$-factorial and terminal singularities.
+\begin{definition}
+    $X$ in $\Ccal$ is a minimal model if $K_X$ is nef (which makes sense in this category).
+\end{definition}
+
+\begin{conjecture}[Existence of effective pluricanonical divisor]
+    Let $X \in \mathcal{C}$ be a minimal model, then $\kappa(X) \geq 0$ (ie. $H^0(\mathcal{O}_X(m K_X)) \neq 0$ for some $m \in \Nbb$).
+\end{conjecture}
+
+Using results about Mori Fibre spaces, we also have the following conjecture:
+\begin{conjecture}
+    Suppose $X \in \Ccal$ has dimension $n$ and suppose the MMP holds in dimension $n$, then the end result of running the MMP is:
+    \begin{enumerate}
+        \item (1) a minimal model if and only if $\kappa(X) \geq 0$.
+        \item (2) a Mori Fibre space if and only if $\kappa(X) = -\infty$.
+    \end{enumerate}
+\end{conjecture}
+
+Building along the themes of what we saw for surfaces, we also have the following conjecture:
+\begin{conjecture}[Abundance Conjecture]
+    Let $X \in \Ccal$ be a minimal model, then $|m K_X|$ is base point free for $m >> 0$ and is sufficiently divisible.
+\end{conjecture}
+
+These theorems have some progress in some cases.
+\begin{theorem}[Fujino]
+    Adbundance holds for irregular $4$-folds with only log canonical singularities (by irregular, we mean $q(X) \coloneqq h^1(X, \mathcal{O}_X) \neq 0$).
+\end{theorem}
+
+The idea is that if $K_X$ is nef and $q(X) \neq 0$, then $K_X$ is semi-ample.\\
+
+We also have the following theorem (where related notions showed up for the case of surfaces):
+\begin{theorem}[Miyaoka Inequality]
+    Let $X \in \Ccal$ be a minimal model in dimension $n$, then
+    \[3 c_2(X) - c_1(X)^2 \geq 0\]
+    in the following sense: if $f: Y \to X$ is a birational morphism, $Y$ is non-singular projective, then we define
+    \[3 c_2(X) - c_1(X)^2 \coloneqq f_*(3 c_2(Y) - c_1(Y)^2) \geq 0.\]
+    It turns out this quantity is independent of $f$.\\
+
+    The Chern classes are valued in \textbf{Chow rings} (and hence have codimension $2$), and by $3 c_2(X) - c_1(X)^2 \geq 0$ means that
+    \[(3 c_2(X) - c_1(X)^2) \cdot H_1 ... \cdot H_{n-2} \geq 0\]
+    where $H_i$'s are a collection of ample divisors on $X$.
+\end{theorem}
+
+From here, we also have an analog of the Iitaka fibration.
+\begin{theorem}
+    Let $X \in \Ccal$ be a minimal model and assume abundance. Then for sufficient large and divisle $m \in \Nbb$, we have the map
+    \[\Phi \coloneqq \Phi_{|mK_X|}: X \to X_{can}\]
+    satisfies the following:
+    \begin{enumerate}
+        \item $\Phi$ is a morphism with connected fibers, and $X_{can}$ is normal and projective.
+        \item For any curve $C \subset X$, $\Phi(C) = \text{pt}$ if and only if $K_X \cdot C = 0$.
+        \item $\mathcal{O}_X(m K_X) = \Phi^*(H)$ where $H$ is ample on $X_{can}$.
+        \item $\kappa(X) = \dim X_{can}$.
+        \item There exists a Zariski open $U \subset X_{can}$ such that $F_p \coloneqq \Phi^{-1}(p)$ for $p \in U$ is normal, projective, of dimension $\dim X - \dim X_{can}$, and has only terminal singularities. Furthermore $m K_F \equiv 0$.
+    \end{enumerate}
+\end{theorem}
+
+\begin{definition}
+    An Iitaka fibration is a map $X \to Y$ that satisfies properties 1 and 2 above.
+\end{definition}
+
+\begin{remark}
+    A minimal model makes $K_X$ nef. The Itaka fibration maps $X$ to some projective space, if it exists, now called the canonical model. In order to do this, we need to contract the curves $C$ such that $K_X \cdot C = 0$.
+\end{remark}
+
+Last time, we discussed the finite generation, to give a remark:
+\begin{remark}
+    \begin{itemize}
+        \item (i) Consider the canonical ring $R = \bigoplus_{m \geq 0} H^0(\mathcal{O}(m K_X))$, which is finitely generated (assuming MMP, Abundance, Hard dichotomy) then finite generation implies
+        \[X_{can} = \operatorname{Proj}(R)\]
+        which is an explicit description of the canonical model, which is unique up to birational invariance class.
+        \item (ii) Property (v) of the theorem above leads to the following \textbf{\ul{classification principle}}:\\
+        
+To study normal projective variety $X$ with $\kappa(X) \geq 0$ via MMP, Abundance, and the Iitaka fibration, we can reduce down to studying:
+        \begin{itemize}
+            \item The structure of normal projective varieties $F$ with terminal singularities such that $m K_F = 0$ and $\kappa(F) = 0$ (Note that if $q(F) \neq 0$, then we can use the Albanese map to study $F$ with $q(F) = 0$).
+        \end{itemize}
+    \end{itemize}
+\end{remark}
+
+\subsection{Birational Relations}
+
+\begin{proposition}
+    If we take two minimal models $X_1, X_2 \in \Ccal$ which are birational to each other, then $X_1, X_2$ are isomorphic in codimension one.
+\end{proposition}
+
+\begin{conjecture}[Existence of Flops]
+    Let $\phi: X \to Y$ be a small contraction of an extremal ray $R \ell = \Rbb^+[\ell]$ with respect to $K_X + \epsilon D$, where $\epsilon > 0$ is rational and $D$ is effective, for $X \in \Ccal$, such that
+    \[K_X \cdot \ell,\]
+    and such that $-D$ is $\phi$-ample. Then there exists a commutative diagram
+    % https://q.uiver.app/#q=WzAsMyxbMCwwLCJEIFxcc3Vic2V0IFgiXSxbMiwwLCJYXisgXFxzdXBzZXQgRF4rIl0sWzEsMSwiWSJdLFswLDEsIiIsMCx7InN0eWxlIjp7ImJvZHkiOnsibmFtZSI6ImRhc2hlZCJ9fX1dLFswLDIsIlxccGhpIiwyXSxbMSwyLCJcXHBoaV4rIl1d
+\[\begin{tikzcd}
+	{D \subset X} && {X^+ \supset D^+} \\
+	& Y
+	\arrow[dashed, from=1-1, to=1-3]
+	\arrow["\phi"', from=1-1, to=2-2]
+	\arrow["{\phi^+}", from=1-3, to=2-2]
+\end{tikzcd}\]
+where $\phi^+$ is a small contraction from $X^+ \in \Ccal$ such that
+\[K_{X^+} \cdot \ell^+ = 0\]
+from any curve $\ell^+$ contracted by $\phi^+$, $D^+$ is $\phi^+$-ample and a strict transformation of $D$. The commutative diagram here is known as a \textbf{flop}.
+\end{conjecture}
+
+The main aid of the conjecture above is to help us in the following.
+\begin{theorem}
+    Minimal models in the same birational equivalence class are connected by a sequence of flops.
+\end{theorem}
+
+As a corollary, which takes some work to show, one has that:
+\begin{corollary}
+    There are only finitely many minimal models in a birational equivalence class of a variety $X$ of general type (meaning that $\kappa(X) = \dim X$).
+\end{corollary}
+
+There are also some extension of birational relations for Mori fibre spaces, which requires flips and flops to work.
+
+\newpage
+\section{Lecture November 14th, 2025 (by Fuxiang Yang)}
+
+The \textbf{goal of this lecture} is to study the geometry of the canonical models. We fix $X$ to be an $n$-dimensional projective variety.
+
+\subsection{Canonical Singularities}
+
+\begin{definition}
+    We say $X$ has \textbf{only canonical singularities} if
+    \begin{itemize}
+        \item (i) $K_X$ is $\Qbb$-Cartier.
+        \item (ii) There exists a projective birational morphism $f: V \to X$, with $V$ non-singular. From here, we have an equality (where $E_j$'s are exceptional divisors)
+        \[K_V = f^* K_X + \sum a_j E_j\]
+        such that $a_j \geq 0$ for all exceptional divisors $E_j$.
+    \end{itemize}
+\end{definition}
+
+A motivation for this discussion is the following theorem:
+\begin{theorem}\label{thm::canonical_sing_ample_char}
+    A projective variety $X$ has canonical singularity with ample $K_X$ if and only $X$ is the canonical model (ie. $X = \operatorname{Proj} R_V$) of $V$ of general type, and
+    \[R_V = \bigoplus_{m \geq 0} H^0(V, mK_V)\]
+    is finitely generated as a $\Cbb$-algebra.
+\end{theorem}
+In the rest of this section, we will discuss how to prove Theorem~\ref{thm::canonical_sing_ample_char}. We first establish a few preliminaries.\\
+
+First, we record a fact here whose proof we omit.
+\begin{proposition}[Fact 1]\label{prop::finite_generation}
+    Let $D$ be a divisor of $X$ such that $|m D|$ is base-point free for some $m > 0$, then $\bigoplus_{m \geq 0} H^0(m D)$ is finitely generated as a $\Cbb$-algebra.
+\end{proposition}
+
+Another ingredient we need is the discussion on \textbf{moving / fixed part of linear systems}.
+\begin{definition}[Fixed and Moving Parts]
+    Let $D$ be a divisor of $X$. The basepoint locus of $|D|$ is
+    \[\operatorname{Bs} |D| = \bigcap_{E \in |D|} \operatorname{supp}(E).\]
+    Here, the intersection is taken \textbf{set theoretically}. The \textbf{fixed part} of the linear system is defined as
+    \[F = \sum_{Y\ \text{prime divisor}} (\min_{E \in |D|} \{\operatorname{mult}_Y(E)\}) \cdot Y.\]
+    % Note that $F$ is th ebiggest divisor such that $F \subseteq E \in $
+
+\begin{remark}
+    If $\operatorname{codim}(\operatorname{Bs} |D|) = 1$ (ie. all irreducible components of $\operatorname{Bs}|D|$ have codimension $1$), then $F_{red} = \operatorname{Bs}|D|$.
+\end{remark}
+
+For all $E \in |D|$, the \textbf{moving part} with respect to $E$ is 
+\[M(E) = E - F.\]
+\end{definition}
+
+Now we record another fact.
+\begin{proposition}[Fact 2]\label{prop::fact_2}
+Suppose $|D|$ on $X$ is $\dim K + 1$, and write $|D| = |M| + F$ into its moving and fixed part decomposition, the two maps induced by linear systems
+\[\varphi_{|D|}: X \dashrightarrow \Pbb^k \text{ and } \varphi_{|M|}: X \dashrightarrow \Pbb^k\]
+are the same (like strictly equal as morphisms) as maps away from $\operatorname{Bs}|D|$ (where they are defined as honest maps). Note here that one always has $\operatorname{codim} \operatorname{Bs}|M| \geq 2$.
+\end{proposition}
+
+\begin{remark}
+    Set theoretically, the base point locus of $M$ is the base point locus of $D$ minus $F_{red}$.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm::canonical_sing_ample_char}]
+In the forward direction, suppose $X$ is a projective variety with only canonical singularities and $K_X$ ample. Since $X$ has canonical singularities, by definition, we have a map
+\[f: V \to X \text{ that is proper birational with $V$ non-singular}.\]
+By the projective bundle formula, we have that
+\begin{align*}
+    f_* m K_V &= f_*(m f^* K_X + \sum m a_j E_j)\\
+    &= m K_X + f_* \sum m a_j E_j\\
+    &= m K_X \tag*{away from $\operatorname{Bs}|M|$, $\operatorname{codim} \geq 2$}
+\end{align*}
+The fact that $K_X$ is ample implies that there exists $d$ such that $d K_X$ is very ample. This shows that
+\begin{align*}
+    X &= \operatorname{Proj} \bigoplus_{m \geq 0} H^0(m d K_X)\\
+    &= \operatorname{Proj} \bigoplus_{m \geq 0} H^0(m K_X) \tag*{Using a Veronese subring fact}\\
+    &= \operatorname{Proj} \bigoplus_{m \geq 0} H^0(m K_V).
+\end{align*}
+The fact that $K_X$ is ample then implies that $\operatorname{Proj} \bigoplus_{m \geq 0} H^0(m K_X)$ is finitely generated as a $\Cbb$-algebra, which then implies that $\operatorname{Proj} \bigoplus_{m \geq 0} H^0(m K_V)$ is finitely generated as a $\Cbb$-algebra.\\
+
+Conversely, we are given that $V$ is nonsingular of general type and $R$ is finitely generated. There exists $m >> 0$ such that $R^{(d)} = \bigoplus_{m \geq 0} H^0(m d K_V)$ i sgenerated in $R_1^{(d)}$ (the subscript $1$ here means degree $1$). Consider the induced map in linear system
+\[\varphi_{|d K_V|}: V \dashrightarrow V' \subseteq \Pbb^N\]
+We break $|d K_V|$ into its moving and fixed parts as
+\[|dK_V| = |M| + F.\]
+We consider the induced map on linear system
+\[\varphi_{|M|}: V \dashrightarrow V' \subseteq \Pbb^N\]
+By blowing up $V$ along $\operatorname{Bs} |dK_V|$ and replacing $V$ with the blow-up, the rational map above becomes an honest morphism
+\[\varphi_{|M|}: V \to V' \subset \Pbb^N.\]
+By Proposition~\ref{prop::fact_2} and the resolution of singularity (to ensure $|M|$ is base point free), eventually using Stein factorization, we will have a diagram of the form:
+% https://q.uiver.app/#q=WzAsMyxbMCwwLCJWIl0sWzIsMCwiViciXSxbMSwxLCJYID0gXFxvcGVyYXRvcm5hbWV7UHJvan0gUl57KGQpfSA9IFxcb3BlcmF0b3JuYW1le1Byb2p9IFJcXCAoXFx0ZXh0e25vcm1hbH0pIl0sWzAsMSwiXFx2YXJwaGlfe3xNfH0iXSxbMCwyLCJcXHBpIiwyXSxbMiwxLCJcXHBzaSIsMl1d
+\[\begin{tikzcd}
+	V && {V'} \\
+	& {X = \operatorname{Proj} R^{(d)} = \operatorname{Proj} R\ (\text{normal})}
+	\arrow["{\varphi_{|M|}}", from=1-1, to=1-3]
+	\arrow["\pi"', from=1-1, to=2-2]
+	\arrow["\psi"', from=2-2, to=1-3]
+\end{tikzcd}\]
+where $\pi: V \to X$ has connected fibers (ie. $\pi_* \mathcal{O}_V = \mathcal{O}_X$). Note that $\psi^* \mathcal{O}_{V'}(1) = A$ is ample (since $\psi$ is finite), and $\pi^* A = \mathcal{O}_V(M)$.\\
+
+This implies that $\pi^* A = \mathcal{O}_V(M)$. By push-pull, we have that $\pi_* \mathcal{O}_V(M) = A$. In particular, this gives that $H^0(m M) = H^0(m A)$ for all $m \geq 1$ and $m A$ is very ample for some $m >> 0$. Now consider
+\[\varphi \coloneqq \varphi_{|mM|}: V \to X \subseteq \Pbb H^0(m A)\]
+is birational (since it is an equi-dimensional map with connected fibers).\\
+
+Now we want to show that $\varphi_{|mM|}$ is the projective birational morphism such that
+\[K_V = f^* K_X + \sum a_j E_j, a_j \geq 0.\]
+We first make the \textbf{Claim:} Every irreducible component $\Gamma \subseteq F$ has $\operatorname{codim}_X(\varphi(\Gamma)) \geq 2$.\\
+
+To see the claim - indeed $X$ is normal, so there exists $U^{open} \subseteq X$ such that $X \setminus U$ is codimension $2$ and $\varphi^{-1}$ is well-defined (\textbf{Note:} properness and normality is very important here).\\
+
+With the claim in mind, $U$ does not meet $\varphi(\Gamma)$. The map
+\[\varphi|_{U}: \varphi^{-1}(U) \xrightarrow{\sim} U \text{ and } \varphi^{-1}(U) \cap F = \emptyset.\]
+From here we have a sequence of equivalences
+\[\mathcal{O}_X(1)|_{U} \simeq \mathcal{O}_V(M)|_{\varphi^{-1}(U)} \underbrace{\simeq}_{\text{(away from $F$) $|D| = |M|$}} \mathcal{O}_V(m d K_V)|_{\varphi^{-1}(U)} \underbrace{\simeq}_{\text{projective bundle formula}} \mathcal{O}_X(md K_X)|_{U}\]
+Since there is an isomorphism away from codimension $1$, we have that
+\[\mathcal{O}_{X}(md K_X) \simeq \mathcal{O}_X(1) \text{ is very ample}.\]
+This implies that $K_X$ is ample and $\Qbb$-Cartier. This gives that
+\[\varphi^* \mathcal{O}_X(1) = \varphi^* \mathcal{O}_X(md K_X) = \mathcal{O}(m M),\]
+Since $m d K_V = m M + m F$, we conclude that
+\[md K_V = \varphi^* md K_X + F.\]
+\end{proof}
+
+
+\newpage
+\section{Lecture November 21st, 2025 (by Emma Dooley)}
+
+\subsection{The Cone Theorem (Part I) - Preliminaries}
+
+Today we will be talking about the cone theorem and present a proof of it. This is (roughly) Chapter 7/8 of \cite{Matsuki2002}. We first mention some results in the last two lectures that we did not have a chance to get to, but they will be helpful in the proof.
+
+\begin{theorem}[The Kodaira Vanishing Theorem]
+    Let $X$ be a nonsingular projective variety and $A$ an ample divisor on $X$, then
+    \[H^p(X, \mathcal{O}_K(K_X + A)) = 0, \text{ for } p > 0.\]
+\end{theorem}
+
+\begin{theorem}[The Kawamata-Viehweg Vanishing Theorem (Logarithmic Kodaira)]
+    (Informally stated) There is a \textbf{logarithmic version of the Kodaira vanishing theorem}.
+\end{theorem}
+
+\begin{theorem}[Fujita's Conjecture for Basepoint Free Ample Divisors]
+    Let $X$ be a nonsingular projective variety of dimension $n$ and $A$ an ample divisor on $X$ such that the complete linear system $|A|$ is basepoint free. Then $|K_X + \ell A|$ is basepoint free for $\ell \geq n+1$.
+\end{theorem}
+
+\begin{remark}
+    At the time of the book, the theorem above used to be a conjecture, but this is now a theorem.
+\end{remark}
+
+\begin{theorem}[Basepoint Freeness Theorem]
+    Let $X \in \Ccal$ (the logarithmic category) and let $L$ be a nef Cartier divisor on $X$ such that
+    \[A \coloneqq a L - K_X \text{ is ample for some } a \in \Nbb.\]
+    Then $|m L|$ is basepoint free for $m >> 0$ ($\in \Nbb$).
+\end{theorem}
+
+\subsection{Rationality and Boundedness}
+
+To prove the cone theorem (which we have yet to state), we also need a:
+\begin{enumerate}
+    \item Rationality Theorem
+    \item Boundedness of the Denominator.
+\end{enumerate}
+
+Recall that:
+\begin{definition}
+    There is an \textbf{intersection pairing} between line bundles on $X$ and $1$-cycles on $X$ with
+    \[\operatorname{Pic}(X) \times Z_1(X) \to \Zbb,\]
+    which induces a pairing
+    \[\operatorname{Div}(X) \times Z_1(X) \to \Zbb.\]
+    This induces a \textbf{perfect pairing} over $\Rbb$ over
+    \[N^1(X) \times N_1(X) \to \Rbb,\]
+    and both $N_1(X), N^1(X)$ are finite dimensional.
+\end{definition}
+
+\begin{definition}
+    We also define $\operatorname{NE}(X) \subset N_1(X)$ as the convex cone generated by effective 1-cycles of $X$. We write $\overline{NE}(X)$ as the closure of $\operatorname{NE}(X)$ inside $N_1(X)$. Furthermore, $L \in N^1(X)$ is said to be nef if $L \cdot C \geq 0$ for all curves $C \subset X$.
+\end{definition}
+
+From here, we are equipped to state the rationality theorem.
+\begin{theorem}[The Rationality Theorem]
+    For $X$ a normal projective variety with only $\Qbb$-factorial and terminal singularities. Let $H$ be an ample Cartier divisor on $X$ and suppose that $K_X$ is not nef, then the real number
+    \[r \coloneqq \sup \{t \in \Rbb\ |\ H + t K_X \text{ is nef}\}\]
+    is actually a \textbf{rational number}.
+\end{theorem}
+
+\begin{theorem}[The Boundedness Theorem]
+    Let $r$ be as above and define $e$ to be
+    \[e = \min \{m \in \Nbb\ |\ m K_X \text{ is Cartier }\}.\]
+    If we write,
+    \[\frac{r}{e} = \frac{p}{q}, \text{ where } \operatorname{gcd}(p, q) = 1,\]
+    then $q \leq e (\dim X + 1)$.
+\end{theorem}
+
+\begin{remark}
+    There is again a logarithmic analogue of these results.
+\end{remark}
+
+\begin{proof}[Sketch proof of Theorem (insert ref)]
+    We reach a contradiction by assuming either: 
+    \begin{enumerate}
+        \item $r \notin \Qbb$, or 
+        \item $r \in \Qbb$ but $q > e(\dim X +1)$. 
+    \end{enumerate}
+    We show that under either assumption, there exist $x, y \in \Nbb$ such that 
+    \begin{align*}
+        0 < ye - xr < 1 \text{ and } \mathrm{Bs}\left| xH + yeK_X \right| = \emptyset
+    \end{align*}
+    and hence the divisor $xH + yeK_X$ is nef and $r< \dfrac{ye}{x}$. 
+    \\
+    
+    Step 0: We can assume that $H$ is very ample. Let $c,d \in \Nbb$ such that $e<cr$ and if $r \in \Qbb$ that $\gcd(cd,r)=1$ be large enough that the divisor $H' = d(cH + eK_X)$ is very ample. Replacing $H$ with $H'$, we have 
+    \begin{align*}
+        r' \coloneqq \sup \{ t \in \Rbb \vert H' + tK_X \text{ is not nef}\}.
+    \end{align*}
+    Then $\dfrac{r'}{e} = cd \left(\dfrac{r}{e} \right) - d$ and so $r \in \Qbb$ if and only if $r' \in \Qbb$. Then $q=q'$. So we can assume that $H$ is very ample.
+    \\
+
+    Claim 1: Under either assumption, we show that there exists $y_0 \in \Nbb$ and sufficiently small $\varepsilon' > 0$ such that for any $x, y \in \Nbb$ with $y \geq y_0$ and $0 < ye-xr < 1 - \varepsilon'$ we have
+    \begin{align*}
+        \left| xH + yeK_x \right| \neq \emptyset.
+    \end{align*}
+    In fact, there exist infinitely many such $x, y \in \Nbb$. 
+    \\
+
+    Choose a pair $\left(x,y\right)$ satisfying the above, then by the claim we have that the complete linear system of the divisor $\left| xH + yeK_X \right|$ is non-empty. % Will continue from here to finish sketch!
+\end{proof}
+% We will omit the proof for the rationality and the boundedness theorem here.
+
+\subsection{The Cone Theorem}
+
+Now we will state the cone theorem.
+\begin{theorem}[The Cone Theorem]
+    Let $X$ be a normal projective variety with only $\Qbb$-factorial and terminal singularities. Then there is a decomposition
+    \[\overline{NE}(X) = \overline{NE}(X)_{K_X \geq 0} + \sum_{\text{countable}} R_{\ell_i} \]
+    where $\overline{NE}(X)_{K_X \geq 0} = \{C \in \overline{NE}(X)\ |\ K_X \cdot C \geq 0\}$. Here:
+    \begin{enumerate}
+        \item The $R_{\ell_i}$'s are half lines so that $R_{\ell_i} - \{0\}$ are in $\overline{NE}_{K_X < 0}$ and for each $R_{\ell_i}$, there exists a curve $\ell_i$ in $X$ such that $K_X \cdot \ell_i < 0$. 
+        \item Moreover,
+    \[R_{\ell_i} = \overline{NE}(X) \cap L^{\bot}, L \text{ a nef line bundle on X},\]
+    where $L^{\bot}$ refers to the collection of ones that pair to $0$ in $\overline{NE}(X)$.
+    \item The $R_{\ell_i}$'s are discrete in $\overline{NE}_{K_X < 0}$.
+    \item Let $H$ be an ample divisor on $X$. Given any $\epsilon > 0$, there are only finitely many $\ell_i$ so that
+    \[\overline{NE}(X) = \overline{NE}(X)_{K_X + \epsilon H \geq 0} + \sum_{\text{finite}} R_{\ell_i}.\]
+    \end{enumerate}
+\end{theorem}
+
+Here is a picture to give an idea:
+\[\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,300); %set diagram left start at 0, and has height of 300
+
+%Shape: Square [id:dp8521304807081856] 
+\draw  [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,draw opacity=1 ] (203,38) -- (416,38) -- (416,251) -- (203,251) -- cycle ;
+%Shape: Parallelogram [id:dp8025271397549589] 
+\draw  [color={rgb, 255:red, 144; green, 19; blue, 254 }  ,draw opacity=1 ][dash pattern={on 4.5pt off 4.5pt}] (276.7,135) -- (528,135) -- (420.3,287.1) -- (169,287.1) -- cycle ;
+%Shape: Arc [id:dp3501042231542085] 
+\draw  [draw opacity=0] (332,82) .. controls (332,82) and (332,82) .. (332,82) .. controls (332,82) and (332,82) .. (332,82) .. controls (332,98.57) and (318.57,112) .. (302,112) .. controls (285.43,112) and (272,98.57) .. (272,82) -- (302,82) -- cycle ; \draw   (332,82) .. controls (332,82) and (332,82) .. (332,82) .. controls (332,82) and (332,82) .. (332,82) .. controls (332,98.57) and (318.57,112) .. (302,112) .. controls (285.43,112) and (272,98.57) .. (272,82) ;  
+%Straight Lines [id:da5601279136796167] 
+\draw    (272,82) -- (296,211.1) ;
+%Straight Lines [id:da27780471319037403] 
+\draw    (332,82) -- (296,211.1) ;
+%Straight Lines [id:da4771814744119276] 
+\draw    (279,67) -- (293,56.1) ;
+%Straight Lines [id:da9475325155284039] 
+\draw    (293,56.1) -- (309,59.1) ;
+%Straight Lines [id:da17830884644453815] 
+\draw    (309,59.1) -- (325,69.1) ;
+
+% Text Node
+\draw (432,18.4) node [anchor=north west][inner sep=0.75pt]  [font=\Large]  {$\textcolor[rgb]{0.82,0.01,0.11}{K_{X}^{\bot }}$};
+% Text Node
+\draw (526,161.4) node [anchor=north west][inner sep=0.75pt]    {$\textcolor[rgb]{0.74,0.06,0.88}{H^{\bot } \ ample}$};
+% Text Node
+\draw (259.17,72.53) node [anchor=north west][inner sep=0.75pt]  [rotate=-319.77] [align=left] {...};
+% Text Node
+\draw (326.85,59.55) node [anchor=north west][inner sep=0.75pt]  [rotate=-33.5] [align=left] {...};
+% Text Node
+\draw (300,208.4) node [anchor=north west][inner sep=0.75pt]    {$0$};
+
+
+\end{tikzpicture}
+\]
+
+In the proof of the cone theorem, we will also use the following:
+\begin{theorem}[Kleimann's Criterion]
+    Let $D$ be a Cartier divisor on $X$, then $D$ is ample if and only if 
+    \[\overline{NE}(X) \setminus \{0\} \subset D_{>0}\]
+    (ie. all non-zero cycles in $\overline{NE}(X)$ pair positively with $D$).
+\end{theorem}
+
+\begin{proposition}
+    Let $X$ be Fano (ie. $-K_X$ is ample), suppose $(K_X)_{< 0}$ contains $\overline{NE}(X)$, then the cone is rational polyhedral.
+\end{proposition}
+
+Now we will prove the Cone Theorem.
+\begin{proof}[Proof Sketch of the Cone Theorem]
+We proceed in the following steps:
+\begin{enumerate}
+    \item \textbf{Step 1}: We claim that - for any nef line bundle $M$ with
+    \[\overline{NE}(X)_{K_X < 0} \cap M^{\bot} \neq \emptyset,\]
+    there exists extremal ray $R_{\ell} = \Rbb_{+}[\ell]$ and
+    \[R_{\ell} \subset \overline{NE}_{K_X < 0} \cap M^{\bot}.\]
+
+    To see this, suppose $B$ is ample and consider $M + \epsilon B$ for some $\epsilon > 0$. Then one can check that $M + \epsilon B + r K_X$ ``cuts out" a face of smaller dimension. Here is schematically what is going on:
+    \[
+\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,300); %set diagram left start at 0, and has height of 300
+
+%Straight Lines [id:da35215106097180415] 
+\draw [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,draw opacity=1 ][line width=1.5]    (164,175) -- (365,143.1) ;
+%Straight Lines [id:da7974274999107076] 
+\draw [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,draw opacity=1 ][line width=1.5]    (140,204) -- (346,101.1) ;
+%Straight Lines [id:da026156937778594735] 
+\draw    (213,168) -- (191,202.1) ;
+%Straight Lines [id:da963892684139048] 
+\draw    (340,147) -- (369,178.1) ;
+%Straight Lines [id:da7833495705143818] 
+\draw    (369,178.1) -- (366,218.1) ;
+%Straight Lines [id:da2015731989775953] 
+\draw    (340,147) -- (213,168) ;
+
+% Text Node
+\draw (308,71.4) node [anchor=north west][inner sep=0.75pt]    {$\textcolor[rgb]{0.96,0.65,0.14}{( M\ +\ \epsilon B\ +\ rK_{X})^{\bot }}$};
+% Text Node
+\draw (379,129.4) node [anchor=north west][inner sep=0.75pt]    {$\textcolor[rgb]{0.96,0.65,0.14}{M^{\bot }}$};
+% Text Node
+\draw (256,180.4) node [anchor=north west][inner sep=0.75pt]    {$\overline{NE}( X)$};
+
+
+\end{tikzpicture}
+\]
+Now take $v M + B$ for $v >> 0$. Consider
+\[r_M(v, B) \coloneqq \sup \{t \in \Rbb\ |\ vM + B + t K_X \text{ is nef} \}.\]
+Since $M$ is nef, this implies that $r_M(v, B)$ is non-increasing in $v$ (so it is uniformly bounded above). Since the denominator of $r_M(v, B)$ is bounded and $r_M(v, B)$ is uniformly bounded above, we have that
+\[r_M(v, B) \leq \frac{B \cdot C}{-K_X \cdot C}\]
+for some fixed non-zero $C \in \overline{NE}_{K_X < 0} \cap M^\bot$.  This stabilizes $r_M(B)$ for $v \geq v_B$.\\
+
+Now consider
+\[0 \neq \overline{NE}(X) \cap ((v_B + 1) M + B + r_M(B) K_X)^{\bot} \subseteq \overline{NE}(X) \cap M^\bot.\]
+
+Let $B_1, ..., B_p$ be an ample basis for $N^1(X)$ where $p = \dim N^1(X)$. Then one has that if there is some $C$ such that
+\[(\underbrace{(v_{B_i} + 1) M + B_i + r_M(B_i) K_X}_{(\star)}) \cdot C = 0\]
+for all $i$, then it would give $\geq p-1$ linearly independent conditions.
+
+If $\dim \overline{NE}(X) \cap M^{\bot} > 1$, then there exists $i$ such that
+\[\overline{NE}(X) \cap (\star)^{\bot} \subsetneq \overline{NE}(X) \cap M^\bot.\]
+One has that $(\star)$ is nef but \textbf{not ample}. Then one applies \textbf{Kleimann's criterion} to show that there exists a non-zero $C \in \overline{NE}(X)$ such that such that
+\[(v_{B_i} + 1) \cdot M + B_i + r_M(B_i) K_X) \cdot C = 0\]
+Now, we have that
+\[(v_{B_i} + 1) M + B \text{ is ample } \implies ((v_{B_i} + 1) M + B) \cdot C > 0,\]
+which implies that $(r_M(B_i) K_X) \cdot C < 0$, which implies that
+\[K_X \cdot C < 0.\]
+This concludes Step 1, which essentially gives the existence of such curve.
+\item \textbf{Step 2:} We wish to show the equality
+\[\overline{NE}(X) = \overline{NE}(X)_{K_X \geq 0} + \sum_{\text{countable}} R_{\ell_i} \]
+There is still Step 2, 3, and 4 in the proof, which we may postpone to the next lecture or skip the details entirely.
+\end{enumerate}
+\end{proof}
+
+\newpage
+\section{Lecture December 5th, 2025 (by Emma Dooley)}
+
+\textbf{Last Time:} We attempted to prove the cone theorem for normal projective varieties. 
+
+\subsection{Finishing the Outline for the Proof of Cone Theorem}
+Here we will recap the proof strategy and explain the other steps in less details:
+\begin{enumerate}
+    \item We explained in detail how to show the following - for any nef line bundle $M$ with
+    \[\overline{NE}_{K_X < 0}(X) \cap M^{\bot} \neq \emptyset,\]
+    there exists extremal ray $R_{\ell} \subset \overline{NE}_{K_X < 0} \cap M^{\bot}$ with $R_{\ell} = \Rbb_{+}[\ell]$.
+
+    \item For \textbf{Step 2}: Show that $\overline{NE}(X) = \overline{NE}(X)_{K_X \geq 0} + \sum R_{\ell}$ by assuming
+    \[\overline{NE}(X) \subsetneq \overline{NE}(X)_{K_X \geq 0} + \sum R_{\ell}.\]
+    This \ul{will lead to a contradiction} via showing by (1) above there exists an extremal ray in $\{1\}$.
+    \item For \textbf{Step 3}: Show discrete in half space using Step 1 and a basis for $N^1(X)$. Use rationality and boundedness to conclude the discreteness statement. 
+    \item for \textbf{Step 4}: Existence of a curve generating extremal ray $R_{\ell}$.
+\end{enumerate}
+
+Now we will move on to the main topic of this talk. The \textbf{goal of this talk} is to cover the following topics:
+\begin{itemize}
+    \item Mori's original idea to prove the cone theorem using a technique known as \textbf{bend-and-break}, which (roughly speaking) is a method for producing rational curves of some bounded degree with respect to some ample divisor or the canonical divisor.
+    \item The Cone theorem again (without rationality and contraction theorems!)
+    \item Rational Curves on Varieties with $K_X$ not nef
+    \item Finally, we will have some discussions on \ul{Uniruled and Rationally Connected Varieties}.
+\end{itemize}
+
+
+\subsection{Mori's Bend-and-Break (BnB)}
+
+In this section, we use the method of ``modulo $p$ reduction".
+\begin{theorem}[Creating Rational Curves of Low degree by BnB, Theorem 1.1 of \cite{jovinelly2025optimalboundsbendandbreak}]
+    Let $X$ be a nonsignular projective variety over an algebrically closed field of \textbf{arbitrary characteristics} and $C$ a curve on $X$. fix an ample divisor $H$ on $X$. Suppose $K_X \cdot C < 0$, then for every closed point $x \in C$, there exists a rational curve $\ell$ containing $x$ such that
+    \[H \cdot \ell \leq (\dim X + 1) \cdot \frac{H \cdot C}{-K_X \cdot C}.\]
+\end{theorem}
+
+\begin{remark}
+    The constant $\dim X + 1$ in the theorem above is an improvement over the constant $2 \dim X$ in Theorem 5 of \cite{c50b404d-1559-39c7-8769-80091a236fda}.
+\end{remark}
+
+In this lecture, we will prove the case for $2 \dim X$:
+\begin{theorem}[Theorem 5 of \cite{c50b404d-1559-39c7-8769-80091a236fda}]
+    Let $X$ be a nonsignular projective variety over an algebrically closed field of characteristic $\geq 0$ and $C$ a curve on $X$. fix an ample divisor $H$ on $X$. Suppose $K_X \cdot C < 0$, then for every closed point $x \in C$, there exists a rational curve $\ell$ containing $x$ such that
+    \[H \cdot \ell \leq (2 \dim X) \cdot \frac{H \cdot C}{-K_X \cdot C}.\]
+\end{theorem}
+
+\begin{proof}[Proof Idea]
+The proof outline proceeds in the following steps.
+\begin{enumerate}
+    \item \textbf{Step 1 (Bend):} Assume that $p = \operatorname{char}(k) > 0$. Let $v: \Tilde{C} \to C$ be the normalisation and $F^m: \Tilde{C} \to \Tilde{C}$ be the Frobenius morphism of degree $d = p^m$. Let $B \subset \Tilde{C}$ be a closed subscheme of degree $b$.\\
+
+    We estimate the dimension of the deformation space of the morphism
+    \[f \coloneqq v \circ F^m: \Tilde{C} \to X \text{ fixing the subscheme }B.\]
+    Write the deformation space as $\operatorname{Def}(f, B)$, one can show that
+    \begin{align*}
+        \dim_{[f]} \operatorname{Def}(f, B) &\geq a \coloneqq \chi(\Tilde{C}, \mathcal{I}_B f^* T_x)\\
+        &= d(-K_X \cdot C) - \dim X (g(C) - 1) - \dim X \cdot b.
+    \end{align*}
+    Taking $m >> 0$ (and hence $d >> 0$) and 
+    \[b = \lfloor \frac{1}{\dim X}(d(-K_X \cdot C) - 1) - (g(C) - 1) \rfloor \]
+    then $\dim_{[f]} \operatorname{Def}(f, B) \geq a > 0$. This implies that $f$ has a non-trivial deformation fixing $B$. 
+    \item \textbf{Step 2 (Break):} The overall idea of this step is to observe the breaking of the original curve via the rigidity lemma. We need a key proposition as follows.
+
+    \begin{proposition}\label{prop::long_prop}
+        Let $\Tilde{C}$ be a non-singular projective curve and $f: \Tilde{C} \to C = f(\Tilde{C}) \subset X$ a morphism Onto a curve in a non-singular projective variety over $k = \overline{k}$ (ie. algebrically closed). Fix an ample divisor $H$ on $X$. Let $b$ be a positive integer such that for any closed subscheme $B \subset C$ of degree $b$, there exists non-trivial deformation $F$ of $f$ parametrized by a variety $D$ of dimension $> 0$ fixing $B$:
+        \[F: \Tilde{C} \times D \to X \text{ with } F|_{B \times D} = f|_{B} \circ p_1: B \times D \to X,\]
+        where $p_1$ denotes projection to the first factor. (When the genus $g(\Tilde{C}) = 0$, we further assume that $b \geq 3$).\\
+        
+        Then, for every closed point $x \in C$, there exists rational curve $\ell$ containing $x$ such that
+        \[H \cdot \ell < 2 \frac{\operatorname{deg} f^* H}{b}.\]
+    \end{proposition}
+
+    We blackbox the proposition. Implicity in the proof of the proposition is the following lemma known as the \textbf{rigidity lemma}.
+
+    \begin{lemma}[Rigidity Lemma]
+        Let $\Delta$ be a proper variety, $\Tilde{C}$ and $X$ any varieties, and $\tau: \Tilde{C} \times \Delta \to X$ a morphism such that for some $x_0 \in \Tilde{C}$, $\tau(\{x_0\} \times \Delta)$ is a single point of $X$. Then, there is a morphism
+        \[g: \Tilde{C} \to X\]
+        such that $\tau = g \circ p_1$ where $p_1: \Tilde{C} \times \Delta \to \Tilde{C}$ is again the first projection.
+    \end{lemma}
+
+    Now suppose $\tau: \Tilde{C} \times \Delta \dashrightarrow X$ is an honest morphism fixing some $x_0 \in B$, then $\tau(\{x_0\} \times \delta) = f(x_0)$ and so by the rigidity lemma, 
+    \[\tau(\{x\} \times \Delta) = f(x) \text{ for all } x \in \Tilde{C}.\]
+    \ul{This contracts the choice of a non-trivial deformation $D$}, so in particular \textcolor{red}{$\tau$ cannot be a morphism}.\\
+
+    Since $\tau$ cannot be a morphism, we need to blow-up $\Tilde{C} \times \Delta$ at some point to make $\tau$ a morphism. The curve $\Tilde{C} = \Tilde{C} \times [f]$ breaks up into a reducible curve where we blow-up the surface, and the image of the exceptional divisor is a rational curve. \textcolor{red}{This is why we want to fix a point $x_0 \in B$ in order for BnB to work.}
+
+    \ul{A picture to have in mind at some point during this proof is the following:}
+\[
+\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,300); %set diagram left start at 0, and has height of 300
+
+%Flowchart: Stored Data [id:dp29984146999198646] 
+\draw  [line width=1.5]  (145.56,168) -- (306,168) .. controls (289.12,168) and (275.44,189.83) .. (275.44,216.75) .. controls (275.44,243.67) and (289.12,265.5) .. (306,265.5) -- (145.56,265.5) .. controls (128.68,265.5) and (115,243.67) .. (115,216.75) .. controls (115,189.83) and (128.68,168) .. (145.56,168) -- cycle ;
+%Shape: Circle [id:dp17681344848360947] 
+\draw  [line width=1.5]  (434,125.5) .. controls (434,72.2) and (477.2,29) .. (530.5,29) .. controls (583.8,29) and (627,72.2) .. (627,125.5) .. controls (627,178.8) and (583.8,222) .. (530.5,222) .. controls (477.2,222) and (434,178.8) .. (434,125.5) -- cycle ;
+%Straight Lines [id:da7897767911021736] 
+\draw    (330,211) -- (416.22,166.42) ;
+\draw [shift={(418,165.5)}, rotate = 152.66] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (13.12,-3.95) .. controls (8.34,-1.68) and (3.97,-0.36) .. (0,0) .. controls (3.97,0.36) and (8.34,1.68) .. (13.12,3.95)   ;
+%Shape: Arc [id:dp8766428197419865] 
+\draw  [draw opacity=0][line width=1.5]  (130.11,111.66) .. controls (118.12,103.69) and (110,88.36) .. (110,70.75) .. controls (110,53.01) and (118.25,37.57) .. (130.39,29.65) -- (149,70.75) -- cycle ; \draw  [line width=1.5]  (130.11,111.66) .. controls (118.12,103.69) and (110,88.36) .. (110,70.75) .. controls (110,53.01) and (118.25,37.57) .. (130.39,29.65) ;  
+%Straight Lines [id:da9746471283116516] 
+\draw [line width=1.5]    (130.11,111.66) -- (286,110.5) ;
+%Straight Lines [id:da12987641983672682] 
+\draw [line width=1.5]    (130.39,29.65) -- (286.28,28.49) ;
+%Straight Lines [id:da39064627430175414] 
+\draw    (210,126.5) -- (210,158.5) ;
+\draw [shift={(210,160.5)}, rotate = 270] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Shape: Arc [id:dp7847647046315195] 
+\draw  [draw opacity=0][line width=1.5]  (300.98,86.15) .. controls (292.64,87.15) and (283.93,84.66) .. (277.22,78.56) .. controls (264.96,67.42) and (264.05,48.44) .. (275.2,36.18) .. controls (278.37,32.69) and (282.18,30.13) .. (286.28,28.49) -- (297.4,56.36) -- cycle ; \draw  [color={rgb, 255:red, 144; green, 19; blue, 254 }  ,draw opacity=1 ][line width=1.5]  (300.98,86.15) .. controls (292.64,87.15) and (283.93,84.66) .. (277.22,78.56) .. controls (264.96,67.42) and (264.05,48.44) .. (275.2,36.18) .. controls (278.37,32.69) and (282.18,30.13) .. (286.28,28.49) ;  
+%Shape: Arc [id:dp5920631067333837] 
+\draw  [draw opacity=0][line width=1.5]  (286,110.5) .. controls (279.06,105.77) and (274.13,98.16) .. (273.08,89.16) .. controls (271.46,75.25) and (279.64,62.45) .. (292.15,57.68) -- (302.88,85.7) -- cycle ; \draw  [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,draw opacity=1 ][line width=1.5]  (286,110.5) .. controls (279.06,105.77) and (274.13,98.16) .. (273.08,89.16) .. controls (271.46,75.25) and (279.64,62.45) .. (292.15,57.68) ;  
+%Straight Lines [id:da22963595789319569] 
+\draw    (329,56) -- (421.04,74.11) ;
+\draw [shift={(423,74.5)}, rotate = 191.13] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (13.12,-3.95) .. controls (8.34,-1.68) and (3.97,-0.36) .. (0,0) .. controls (3.97,0.36) and (8.34,1.68) .. (13.12,3.95)   ;
+%Shape: Arc [id:dp6040361154473627] 
+\draw  [draw opacity=0][line width=1.5]  (532.98,102.15) .. controls (524.64,103.15) and (515.93,100.66) .. (509.22,94.56) .. controls (497.03,83.48) and (496.07,64.66) .. (507.01,52.4) -- (529.4,72.36) -- cycle ; \draw  [color={rgb, 255:red, 144; green, 19; blue, 254 }  ,draw opacity=1 ][line width=1.5]  (532.98,102.15) .. controls (524.64,103.15) and (515.93,100.66) .. (509.22,94.56) .. controls (497.03,83.48) and (496.07,64.66) .. (507.01,52.4) ;  
+%Shape: Arc [id:dp04058146078598346] 
+\draw  [draw opacity=0][line width=1.5]  (506.62,163.23) .. controls (497.49,155.15) and (491.81,142.33) .. (492.32,128.1) .. controls (493.01,108.67) and (505,92.68) .. (520.8,88.09) -- (529.81,129.43) -- cycle ; \draw  [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,draw opacity=1 ][line width=1.5]  (506.62,163.23) .. controls (497.49,155.15) and (491.81,142.33) .. (492.32,128.1) .. controls (493.01,108.67) and (505,92.68) .. (520.8,88.09) ;  
+%Shape: Arc [id:dp5193687276755466] 
+\draw  [draw opacity=0][line width=1.5]  (483.65,150.64) .. controls (503.19,150.02) and (531.51,155.13) .. (561.65,165.67) .. controls (572.95,169.62) and (583.57,174) .. (593.22,178.61) -- (551.75,193.99) -- cycle ; \draw  [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,draw opacity=1 ][line width=1.5]  (483.65,150.64) .. controls (503.19,150.02) and (531.51,155.13) .. (561.65,165.67) .. controls (572.95,169.62) and (583.57,174) .. (593.22,178.61) ;  
+%Shape: Circle [id:dp9838613424933795] 
+\draw  [fill={rgb, 255:red, 0; green, 0; blue, 0 }  ,fill opacity=1 ] (495,151.25) .. controls (495,149.73) and (496.23,148.5) .. (497.75,148.5) .. controls (499.27,148.5) and (500.5,149.73) .. (500.5,151.25) .. controls (500.5,152.77) and (499.27,154) .. (497.75,154) .. controls (496.23,154) and (495,152.77) .. (495,151.25) -- cycle ;
+%Curve Lines [id:da4158204267000196] 
+\draw [line width=0.75]    (531,148) .. controls (570.6,118.3) and (483.77,140.06) .. (520.84,111.38) ;
+\draw [shift={(522,110.5)}, rotate = 143.13] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+
+% Text Node
+\draw (88,204.4) node [anchor=north west][inner sep=0.75pt]    {$\tilde{C}$};
+% Text Node
+\draw (319,255.4) node [anchor=north west][inner sep=0.75pt]    {$x_{0}$};
+% Text Node
+\draw (122,268.4) node [anchor=north west][inner sep=0.75pt]    {$\{x_{0}\} \times \Delta $};
+% Text Node
+\draw (375,203.4) node [anchor=north west][inner sep=0.75pt]    {$f$};
+% Text Node
+\draw (82,52.4) node [anchor=north west][inner sep=0.75pt]    {$\tilde{C}$};
+% Text Node
+\draw (115,115.4) node [anchor=north west][inner sep=0.75pt]    {$\{x_{0}\} \times \Delta $};
+% Text Node
+\draw (227,133) node [anchor=north west][inner sep=0.75pt]   [align=left] {{\fontfamily{ptm}\selectfont \textbf{Blow-Up}}};
+% Text Node
+\draw (296,9.4) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 144; green, 19; blue, 254 }  ,opacity=1 ]  {$\widetilde{C_{x_{0}}}$};
+% Text Node
+\draw (292,95) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,opacity=1 ] [align=left] {$\displaystyle \ell \ $exceptional\\divisor → rational};
+% Text Node
+\draw (367,34.4) node [anchor=north west][inner sep=0.75pt]    {$g$};
+% Text Node
+\draw (512,50.4) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 144; green, 19; blue, 254 }  ,opacity=1 ]  {$g\left(\widetilde{C_{x_{0}}}\right)$};
+% Text Node
+\draw (458,108.4) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,opacity=1 ]  {$g( E)$};
+% Text Node
+\draw (594,23.4) node [anchor=north west][inner sep=0.75pt]    {$X$};
+% Text Node
+\draw (566,132.4) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,opacity=1 ]  {$f\left(\tilde{C}\right)$};
+% Text Node
+\draw (464,158.4) node [anchor=north west][inner sep=0.75pt]  [font=\footnotesize]  {$f( x_{0})$};
+
+
+\end{tikzpicture}
+\]
+
+    Using the \textbf{rigidity lemma} in the proof of proposition and without assuming $b \geq 3$ even when $g(\Tilde{C}) = 0$, we can conclude that for every point $x \in C$, there exists a rational curve $\ell$ containing $x$ such that
+    \[H \cdot \ell \leq 2 \frac{\deg f^* H}{b}.\]
+    The argument can also show that
+    \[f_*(\Tilde{C}) \equiv \ell  + z\ \text{ (as 1-cycles)},\]
+    where $\ell$ is a rational curve and $z$ is a non-zero effective 1-cycle with
+    \[H \cdot f^*(\Tilde{C}) > H \cdot \ell \text{ and } H \cdot f_*(\Tilde{C}) > H \cdot z\]
+    and $B \subset \ell \cup Z$.\\
+
+    Now one \textbf{carries argument for Step 2 into positive characteristic} (Note Proposition~\ref{prop::long_prop} and Step 1 can both be done independent of $\operatorname{char}(k)$).\\
+
+    By choice of Frobenius map $f$ of degree $d$ and 
+     \[b = \lfloor \frac{1}{\dim X}(d(-K_X \cdot C) - 1) - (g(C) - 1) \rfloor, \]
+     we see for $m >> 0$ (note $d$ is correlated with $m$ as $d = p^m$) thtat we have a rational curve $\ell$ containing $x$ as in Proposition, such that, 
+     \[0 < \underbrace{H \cdot \ell}_{\text{integer}} < \frac{2d}{b} = \frac{2d}{b} H \cdot C \to 2 \dim X \frac{H \cdot C}{- K_X \cdot C}.\]
+     where the last arrow indicates an asymptotic convergence as $m >> 0$. This implies that
+     \[0 < H \cdot \ell \leq 2 \dim X \frac{H \cdot C}{-K_X \cdot C}.\]
+
+     \item \textbf{Step 3: } Step 1 and 2 together proves Bend-and-Break in any positive characteristics. Now we prove the assertion in characteristic $0$ via a technique known as \textbf{modulo p reduction} by lifting the argument to characteristics $0$.\\
+
+     Take a point $x \in C$. Assume $X, H, x,$ and $C$ are all defined over some \textbf{integral domain $R$} that is finitely generated over $\Zbb$. Without loss, we assume $X$ and $C$ are smooth over $\Spec R$ (after eliminating finitely many primes). Over primary prime of positive characteristics in $\operatorname{Spec} R$, there exists a rational curve $\ell$ containing $x$ with
+     \[H \cdot \ell \leq 2 \dim X \frac{H \cdot C}{-K_X \cdot C}.\]
+     \textbf{On the other hand}, such rational curves are contained in finitely many components of the Hilbert scheme over $R$, since the degree is bounded. This implies that the union of such components is projective over $R$. Taking the fiber of the universal family over the generic point, it is non-empty and provides the desired rational curve $\ell$ containing $x$ in \textbf{characteristic $0$} over $k$.
+ \end{enumerate}
+\end{proof}
+
+\begin{theorem}
+    Let $C$ be a rational curve on a non-singular variety $X$ over an algebrically closed field $k$. Then $C = \sum a_i \ell_i$ with $a_i \in \Nbb$ - that is, it breaks up into an effective sum of rational curves $\ell_i$, and as 1-cycles the $\ell_i$ satisfies
+    \[-K_X \cdot \ell_i \leq \dim X + 1.\]
+    Let $x \in C$ be a closed point, then we may also require $x \in \ell_i$ for some $i$.
+\end{theorem}
+
+\subsection{The Cone Theorem for the Smooth Case}
+
+Now we discuss the cone theorem for the smooth case.
+
+\begin{theorem}[Cone Theorem for the Smooth Case]
+Let $X$ be a non-singular projective variety over $k = \overline{k}$. Then
+\[\overline{NE}(X) = \underbrace{[\overline{NE}(X)_{K_X \geq 0} + \sum \Rbb_+[\ell]]}_{\text{Define this as RHS}}\]
+where the $\ell$ are rational curves with
+\[0 < - K_X \cdot \ell \leq \dim X + 1\]
+and the $\Rbb_+[\ell]$ are discrete in the half-space $\overline{NE}(X)_{K_X < 0}$.
+\end{theorem}
+
+\begin{proof}[Proof Idea]
+    The proof idea proceeds in the following steps.
+    \begin{enumerate}
+        \item \textbf{Step 1}: Show that $\overline{NE}(X) = \overline{\operatorname{RHS}}$. Suppose not, i.e. $\overline{RHS} \subsetneq \overline{NE}(X)$, then there exists $M \in N^1(X)$ and $0 \neq z$ in $\overline{NE}(X)$ such that $M \cdot z = 0$, $M \geq 0$ on $\overline{NE}(X)$, and $M > 0$ on $\overline{RHS} \setminus \{0\}$.
+
+        By \textbf{Kleimann's criterion}, we have that for some ample $H$ on $X$,
+\[\mathcal{C} = \overline{RHS} \cap \{X\ |\ H \cdot X = 1\}\]
+is compact and $H \cdot C \in \Nbb$ for any curve $C$ on $X$. Therefore, assuming $M \geq 1$  (by taking sufficiently large multiple of $M$) on $\Ccal$ and hence that
+\[M \cdot C \geq 1, \forall \text{ curves $C$ on $X$ with } [C] \in \overline{RHS}.\]
+
+Consider a sequence $\{M_i\}$ of ample $\Qbb$-divisors converging to $M$,
+\[M_i = \frac{H_i}{m_i} \to M \text{ as } i \to \infty,\]
+where $H_i$ is ample Cartier divisor and $m_i \in \Nbb$. Consider also a sequence $\{z_i\}$ of $\Qbb$-effective 1-cycles converging to $z$m
+\[z_i = \sum a_{i, j} C_{i, j} \to z \text{ as } i \to \infty,\]
+where $C_{i, j}$ are curves on $X$, $a_{i, j} \in \Qbb_{>0}$. For each $i >> 0$, there exists an index $j(i)$ such that
+\[- K_X \cdot C_{i, j(i)} > 0 \text{ and } \frac{M_i \cdot C_{i, j(i)}}{-K_X \cdot C_{i, j(i)}} \leq \frac{M_i \cdot z_i}{-K_X \cdot z_i}.\]
+
+Applying the theorems of Bend-and-Break to $H_i$ and $C_{i, j(i)}$, there exists a rational curve $\ell_i$ such that
+\[0 < M_i \cdot \ell_i \leq 2 \dim X \frac{M_i \cdot C_{i, j(i)}}{-K_X \cdot C_{i, j(i)}} \leq \quad (**)\]
+\[-K_X \cdot \ell_i \leq \dim X + 1 \quad (*)\]
+Now $(*)$ implies that $\ell_i \in \overline{RHS} \setminus \{0\}$. Since $M \geq 1$ on $\Ccal$, for $i >> 0$ that $M_i > \frac{1}{2}$ on $\Ccal$ and so $M_i \cdot \ell_i > \frac{1}{2}$.\\
+
+On the other hand, for $i >> 0$, $(**)$ implies that
+\[0 < M_i \cdot \ell_i < 2 \dim X \frac{M_i \cdot C_{i, j(i)}}{-K_X \cdot C_{i, j(i)}} \]
+As $i \to \infty$, we have that
+\[0 < 2 \dim X \frac{M \cdot Z}{-K_X \cdot Z} = 0\]
+% mattie{I am confused what is going on here ... }
+
+Eventually, we lead to a contradiction on the initial hypothesis, so we conclude that $\overline{NE}(X) = \operatorname{RHS}$.
+        
+        \item \textbf{Step 2:} Use the result in Step 1 to show that $\overline{NE}(X) = \operatorname{RHS}$. Fix an ample divisor $H$ on $X$. For $0 < \epsilon << 1$, we observe that
+        \begin{align}
+            \overline{NE}(X) &= \overline{\operatorname{RHS}}\\
+            &= \overline{\{\overline{NE}(X)_{K_X + \epsilon H \geq 0} + \sum_{\text{rational }\ell, -K_X \cdot \ell < \dim X + 1, (K_X + \epsilon H) \cdot \ell < 0} \Rbb_+[\ell]\}}\\
+            &= \overline{NE}(X)_{K_X + \epsilon H \geq 0} + \sum_{\text{rational }\ell, -K_X \cdot \ell < \dim X + 1, (K_X + \epsilon H) \cdot \ell < 0} \Rbb_+[\ell]
+        \end{align}
+        Here, the third equality follows by noting that we can eliminate the process of taking the closure since rational curves with the conditions
+        \[- K_X \cdot \ell \leq \dim X + 1 \text{ and } (K_X + \epsilon H) \cdot \ell < 0\]
+        \textbf{have bounded degree} 
+        \[0 < H \cdot \ell < \frac{\dim X + 1}{\epsilon}\]
+        giving rise to finitely many rays $\Rbb_+[\ell]$. This also implies that the rays are discrete in $\overline{NE}(X)_{K_X < 0}$ and now
+        \[\overline{NE}(X) = \operatorname{RHS} \text{ by taking the limit as } \epsilon \to 0.\]
+    \end{enumerate}
+\end{proof}
+
+\subsection{Rational Curves on Varieties with $K_X$ not nef}
+
+Let us first recall the following definition.
+\begin{definition}
+    A \textbf{Fano variety} is a smooth projective variety whose anti-canonical divisor $-K_X$ is ample (ie. $K_X$ is as far from nef as possible).
+\end{definition}
+
+\begin{example}
+Here are some examples for Fano varieties:
+\begin{enumerate}
+    \item $\Pbb^n$ is Fano (recall $K_{\Pbb^n} \simeq \mathcal{O}_{\Pbb^n}(-n-1)$). A smooth complete intersection (CI) in $\Pbb^n$ is defined by equations of degree $d_1, ..., d_r$ with $d_1 + ... + d_r \leq n$ is Fano.
+    \item Let $Y$ be Fano, and $D_1, ..., D_r$ be nef divisors on $Y$ such that $-K_Y - D_1 ... - D_r$ is ample. Then $X = \Pbb(\bigoplus_{i = 1}^r \mathcal{O}_Y(D_i))$ is Fano.
+\end{enumerate}
+\end{example}
+
+\begin{theorem}
+    Let $X$ be a Fano variety of positive dimension $n$. Then through any point of $X$, there is a rational curve of $(-K_X)$-degree at most $n+1$.
+\end{theorem}
+
+In the discussion above, $X$ is Fano, and so $K_X$ is as far from nef as possible. One might be tempted to ask:
+\begin{question}
+    What if we weaken this hypothesis?
+\end{question}
+
+We \textbf{assume now} that $K_X$ has negative degree on \textbf{one curve} $C$ in $X$.
+\begin{theorem}
+    Let $X$ be a projective variety and $H$ an ample divisor on $X$. Let $f: C \to X$ be a smooth curve such that $X$ is smooth along $f(C)$ and $K_X \cdot C < 0$. Given any point $x$ on $f(C)$, there exists a rational curve $\ell$ on $X$ through $x$ with
+    \[H \cdot \ell \leq 2 \dim X \frac{H \cdot C}{-K_X \cdot C}.\]
+\end{theorem}
+
+When $X$ is smooth, we can use BnB to break this rational curve into pieces of lower $H$-degree keeping any two points fixed (one of which being on $f(C)$) until we get a rational curve $\ell$ satisfying $-K_X \cdot \ell \leq \dim X + 1$, in addition to the $H$-bound above.
+
+\subsection{Uniruled and Rationally Connected Varieties}
+
+Let us discuss what these two terms mean.
+\begin{definition}
+    A variety $X$ of dimension $n$ is called \textbf{uniruled} if there exists a variety $Y$ of dimension $n-1$ and a dominant rational map
+    \[\Pbb^1 \times Y \dashrightarrow X.\]
+    A variety $X$ of dimension $n$ is called \textbf{rationally connected} if it is proper and there exists a rational map $e: \Pbb^1 \times M \dashrightarrow X$ such that the rational map
+    \[\Pbb^1 \times \Pbb^1 \times M \dashrightarrow X \times X\]
+    \[(t, t', z) \mapsto (e(t, z), e(t', z))\]
+\end{definition}
+
+\begin{remark}
+    Rational connectedness is a birational property (for proper varieties!), as in uniruledness.
+\end{remark}
+
+We also record the following fact.
+\begin{proposition}
+    Let $X$ be rationally connected. Suppose $X \dashrightarrow Y$ is a dominant map and $Y$ is a variety, then $Y$ is rationally connected.
+\end{proposition}
+
+\begin{proposition}
+    Rationally connected implies uni-ruled.
+\end{proposition}
+
+From now on, we assume $k = \overline{k}$ (algebraically closed) and $\operatorname{char}(k) = 0$.\\
+
+Let $X$ be a smooth variety of dimension $n$, and $f: \Pbb^1 \to X$ a morphism. We know that
+\[f^* T_X \simeq \bigoplus_{i = 1}^n \mathcal{O}_{\Pbb^1}(a_i)\]
+for $a_1 \geq ... \geq a_n$. If $f$ is non-constant (i.e. when $f$ is a rational curve in $X$), then $f^* T_X$ contains a copy of $T_{\Pbb^1} \simeq \mathcal{O}_{\Pbb^1}(2)$.\\
+
+If $H^1(\Pbb^1, f^* T_X)$ vanishes, the space $\operatorname{Mor}(\Pbb^1, X)$ is smooth at $[f]$. This happens only when $a_n \geq -1$.
+
+\begin{remark}
+    $f^* T_X$ is globally generated if and only if $a_n \geq 0$.
+\end{remark}
+
+\begin{definition}
+    Let $r$ be a non-negative integer. A rational curve $f: \Pbb^1 \to X$ on a smooth variety $X$ is $r$-free if $f^* T_X \otimes \mathcal{O}_{\Pbb^1}(-r)$ is globally generated. Note that 0-free is the same as being free, and 1-free is the same as being very-free. 
+\end{definition}
+
+\begin{example}
+We have the following examples:
+\begin{enumerate}
+    \item If $f: \Pbb^1 \to X$ is a free rational curve, then
+    \[K_X \cdot f_* \Pbb^1 = \sum_{i=1}^n a_i \leq -2.\]
+    So there are no free rational curves in a variety with nef $K_X$.
+    \item Any rational curve in $\Pbb^n$ is \textbf{very free}. $T_{\Pbb^n}$ being ample implies its pullback via a finite emorphism is ample.
+\end{enumerate}
+\end{example}
+
+The following is a result over $k = \overline{k}$ with $\operatorname{char}(k) = 0$.
+\begin{theorem}\label{thm::rc_unirule_char}
+    Let $X$ be a smooth quasi-projective variety.
+    \begin{itemize}
+        \item (a) If $X$ contains a free rational curve, then $X$ is uni-ruled.
+        \item (b) Conversely, if $X$ is uni-ruled and projective, then there is a free rational curve through a generic point of $X$.
+    \end{itemize}
+\end{theorem}
+
+\begin{remark}
+    Analogous results hold, somehow, for rationally connected varieties.
+\end{remark}
+
+\newpage
+\section{Lecture December 12th, 2025 (by Jaziel Torres)}
+
+\textbf{Title:} How (we hope) $K_X$ controls rational curves?\\
+
+In this talk, we fix $X$ to be a \textbf{mildly singular} (in the sense of singularities occurring in the minimal model program) or just \textbf{smooth} projective variety over $\Cbb$.
+
+\subsection{Pseudoeffectiveness and the Non-Vanishing Conjecture}
+
+We first do a review of certain cones we have had over the seminar. Suppose we are talking about the space of curves for the case of Picard rank $2$. Schematically, here is a picture of ``what $X$ is if $K_X$, as a point, sits inside the diagram at that position (ie. ``if $K_X$ is in ...")
+% \[\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+% %uncomment if require: \path (0,300); %set diagram left start at 0, and has height of 300
+
+% %Straight Lines [id:da9395381791087346] 
+% \draw    (297,214) -- (460,213.11) ;
+% \draw [shift={(462,213.1)}, rotate = 179.69] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+% %Straight Lines [id:da9789228413473015] 
+% \draw    (317,234) -- (314.03,35.1) ;
+% \draw [shift={(314,33.1)}, rotate = 89.14] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+% %Shape: Right Angle [id:dp3480291012786363] 
+% \draw  [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,draw opacity=1 ][dash pattern={on 5.63pt off 4.5pt}][line width=1.5]  (515,198.1) -- (337,198.1) -- (337,14) ;
+% %Straight Lines [id:da061100982212607846] 
+% \draw [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,draw opacity=1 ][fill={rgb, 255:red, 208; green, 2; blue, 27 }  ,fill opacity=1 ][line width=1.5]    (317,215) -- (414,213.16) ;
+% \draw [shift={(417,213.1)}, rotate = 178.91] [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,draw opacity=1 ][line width=1.5]    (14.21,-4.28) .. controls (9.04,-1.82) and (4.3,-0.39) .. (0,0) .. controls (4.3,0.39) and (9.04,1.82) .. (14.21,4.28)   ;
+% %Straight Lines [id:da9186008454634081] 
+% \draw [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,draw opacity=1 ][fill={rgb, 255:red, 208; green, 2; blue, 27 }  ,fill opacity=1 ][line width=1.5]    (317,215) -- (468.77,78.11) ;
+% \draw [shift={(471,76.1)}, rotate = 137.95] [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,draw opacity=1 ][line width=1.5]    (14.21,-4.28) .. controls (9.04,-1.82) and (4.3,-0.39) .. (0,0) .. controls (4.3,0.39) and (9.04,1.82) .. (14.21,4.28)   ;
+% %Straight Lines [id:da1859712887308036] 
+% \draw [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,draw opacity=1 ][line width=1.5]  [dash pattern={on 5.63pt off 4.5pt}]  (364,186) -- (488,77.1) ;
+% %Straight Lines [id:da9316383509520668] 
+% \draw [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,draw opacity=1 ][line width=1.5]  [dash pattern={on 5.63pt off 4.5pt}]  (364,186) -- (550,182.1) ;
+% %Straight Lines [id:da9064470610198415] 
+% \draw [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,draw opacity=1 ][line width=1.5]  [dash pattern={on 5.63pt off 4.5pt}]  (308,220.1) -- (184,329) ;
+% %Straight Lines [id:da29765157191807634] 
+% \draw [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,draw opacity=1 ][line width=1.5]  [dash pattern={on 5.63pt off 4.5pt}]  (308,220.1) -- (122,224) ;
+
+% % Text Node
+% \draw (363,9) node [anchor=north west][inner sep=0.75pt]   [align=left] {\textcolor[rgb]{0.29,0.56,0.89}{\textbf{Big}}};
+% % Text Node
+% \draw (442,57) node [anchor=north west][inner sep=0.75pt]   [align=left] {\textbf{\textcolor[rgb]{0.82,0.01,0.11}{Nef}}};
+% % Text Node
+% \draw (421,153) node [anchor=north west][inner sep=0.75pt]   [align=left] {\textbf{\textcolor[rgb]{0.96,0.65,0.14}{Ample}}};
+% % Text Node
+% \draw (179,237) node [anchor=north west][inner sep=0.75pt]   [align=left] {\textbf{\textcolor[rgb]{0.96,0.65,0.14}{Anti-Ample}}};
+% % Text Node
+% \draw (429,223) node [anchor=north west][inner sep=0.75pt]   [align=left] {\textbf{Pseudo-effective}};
+
+
+% \end{tikzpicture}\]
+\[
+\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,300); %set diagram left start at 0, and has height of 300
+
+%Straight Lines [id:da9395381791087346] 
+\draw    (297,214) -- (460,213.11) ;
+\draw [shift={(462,213.1)}, rotate = 179.69] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Straight Lines [id:da9789228413473015] 
+\draw    (317,234) -- (314.03,35.1) ;
+\draw [shift={(314,33.1)}, rotate = 89.14] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Shape: Right Angle [id:dp3480291012786363] 
+\draw  [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,draw opacity=1 ][dash pattern={on 5.63pt off 4.5pt}][line width=1.5]  (504,207.1) -- (326,207.1) -- (326,23) ;
+%Straight Lines [id:da061100982212607846] 
+\draw [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,draw opacity=1 ][fill={rgb, 255:red, 208; green, 2; blue, 27 }  ,fill opacity=1 ][line width=1.5]    (317,215) -- (414,213.16) ;
+\draw [shift={(417,213.1)}, rotate = 178.91] [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,draw opacity=1 ][line width=1.5]    (14.21,-4.28) .. controls (9.04,-1.82) and (4.3,-0.39) .. (0,0) .. controls (4.3,0.39) and (9.04,1.82) .. (14.21,4.28)   ;
+%Straight Lines [id:da9186008454634081] 
+\draw [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,draw opacity=1 ][fill={rgb, 255:red, 208; green, 2; blue, 27 }  ,fill opacity=1 ][line width=1.5]    (317,215) -- (468.77,78.11) ;
+\draw [shift={(471,76.1)}, rotate = 137.95] [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,draw opacity=1 ][line width=1.5]    (14.21,-4.28) .. controls (9.04,-1.82) and (4.3,-0.39) .. (0,0) .. controls (4.3,0.39) and (9.04,1.82) .. (14.21,4.28)   ;
+%Straight Lines [id:da1859712887308036] 
+\draw [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,draw opacity=1 ][line width=1.5]  [dash pattern={on 5.63pt off 4.5pt}]  (364,186) -- (488,77.1) ;
+%Straight Lines [id:da9316383509520668] 
+\draw [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,draw opacity=1 ][line width=1.5]  [dash pattern={on 5.63pt off 4.5pt}]  (364,186) -- (550,182.1) ;
+%Straight Lines [id:da9064470610198415] 
+\draw [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,draw opacity=1 ][line width=1.5]  [dash pattern={on 5.63pt off 4.5pt}]  (308,220.1) -- (184,329) ;
+%Straight Lines [id:da29765157191807634] 
+\draw [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,draw opacity=1 ][line width=1.5]  [dash pattern={on 5.63pt off 4.5pt}]  (308,220.1) -- (122,224) ;
+%Shape: Circle [id:dp49999254496025847] 
+\draw  [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,draw opacity=1 ][fill={rgb, 255:red, 245; green, 166; blue, 35 }  ,fill opacity=1 ] (213,78.05) .. controls (213,75.87) and (214.77,74.1) .. (216.95,74.1) .. controls (219.13,74.1) and (220.9,75.87) .. (220.9,78.05) .. controls (220.9,80.23) and (219.13,82) .. (216.95,82) .. controls (214.77,82) and (213,80.23) .. (213,78.05) -- cycle ;
+%Straight Lines [id:da29184476505497614] 
+\draw [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,draw opacity=1 ]   (161,55) -- (198.19,72.26) ;
+\draw [shift={(200,73.1)}, rotate = 204.9] [color={rgb, 255:red, 245; green, 166; blue, 35 }  ,draw opacity=1 ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+
+% Text Node
+\draw (363,9) node [anchor=north west][inner sep=0.75pt]   [align=left] {\textcolor[rgb]{0.29,0.56,0.89}{\textbf{Big}}};
+% Text Node
+\draw (442,57) node [anchor=north west][inner sep=0.75pt]   [align=left] {\textbf{\textcolor[rgb]{0.82,0.01,0.11}{Nef}}};
+% Text Node
+\draw (421,153) node [anchor=north west][inner sep=0.75pt]   [align=left] {\textbf{\textcolor[rgb]{0.96,0.65,0.14}{Ample}}};
+% Text Node
+\draw (179,237) node [anchor=north west][inner sep=0.75pt]   [align=left] {\textbf{\textcolor[rgb]{0.96,0.65,0.14}{Anti-Ample}}};
+% Text Node
+\draw (429,223) node [anchor=north west][inner sep=0.75pt]   [align=left] {\textbf{Pseudo-effective}};
+% Text Node
+\draw (107,30) node [anchor=north west][inner sep=0.75pt]   [align=left] {\textbf{\textcolor[rgb]{0.96,0.65,0.14}{Uniruled (by BDPP)}}};
+
+
+\end{tikzpicture}
+
+\]
+where we take the two axis as the two generating axis for the Picard rank. One notes that in particular:
+\begin{enumerate}
+    \item If $K_X$ is in \textbf{Anti-Ample}, $X$ is then Fano, and Fano varieties are rationally connected.
+    \item If $K_X$ is in \textbf{Big}, then it is of general type.
+\end{enumerate}
+
+In the paper \textit{The pseudo-effective cone of a compact Kähler manifold and varieties of negative Kodaira dimension} by BDPP, the autors proved:
+\begin{theorem}[BDPP, 2013]
+    $K_X$ is not pseudo-effective if and only if $X$ is uni-ruled.
+\end{theorem}
+
+We would like to view this through the lense of the Minimal Model program. Let us recall that:
+\begin{definition}
+    The Kodaira dimension of $X$ is
+    \[\kappa((X) = \dim \operatorname{Image}(\varphi_{|mK_X|}: X \dashrightarrow \Pbb^N)\]
+    for $m >> 0$ and divisible.
+    \begin{itemize}
+        \item If $H^0(X, mK_X) = 0$, we say $\kappa(X) = -\infty$.
+        \item Otherwise, we have $0 \leq \kappa(X) \leq \dim X$.
+    \end{itemize}
+\end{definition}
+
+The following is a conjecture.
+\begin{conjecture}[Non-Vanishing Conjecture]
+    If $K_X$ is pseudo-effective, then $\kappa(X) \geq 0$.
+\end{conjecture}
+
+\begin{remark}
+    Note clearly the converse is true.
+\end{remark}
+
+\subsection{The Minimal Model Program (MMP) Dream to This}
+
+Let us look at how MMP factors in. A wish we can make is as follows - assuming we have everything in MMP we have always wanted, we seek to use the program to produce the following informal sketch:
+\[
+\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,300); %set diagram left start at 0, and has height of 300
+
+%Shape: Rectangle [id:dp20188896692489922] 
+\draw   (182,126) -- (252,126) -- (252,166) -- (182,166) -- cycle ;
+%Straight Lines [id:da8460800380104485] 
+\draw    (115,148) -- (171,148.1) ;
+\draw [shift={(173,148.1)}, rotate = 180.1] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Straight Lines [id:da0011402441042650535] 
+\draw    (287,112) -- (287,167.1) ;
+\draw [shift={(287,169.1)}, rotate = 270] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Straight Lines [id:da464946740762304] 
+\draw    (260,147) -- (278,146.19) ;
+\draw [shift={(280,146.1)}, rotate = 177.42] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+
+% Text Node
+\draw (76,129.4) node [anchor=north west][inner sep=0.75pt]  [font=\LARGE]  {$Y$};
+% Text Node
+\draw (199,139) node [anchor=north west][inner sep=0.75pt]   [align=left] {\textbf{MMP}};
+% Text Node
+\draw (277,68.4) node [anchor=north west][inner sep=0.75pt]  [font=\LARGE]  {$X$};
+% Text Node
+\draw (276,178.4) node [anchor=north west][inner sep=0.75pt]  [font=\LARGE]  {$B$};
+% Text Node
+\draw (297,126) node [anchor=north west][inner sep=0.75pt]   [align=left] {f};
+
+
+\end{tikzpicture}
+
+\]
+Note that:
+\begin{itemize}
+    \item If $\kappa(X) = -\infty$ and $f: X \to B$ is a Mori-fiber-space (ie. Fano fibers and hence the fibers are \textbf{rationally connected}), we know that Mori-fiber-spaces are \textbf{uni-ruled}.
+    \item If $\kappa(X) \geq 0$, then $f: X \to B$ is an Iitaka fibration (i.e. $\dim B = \kappa(X)$ and fibers have trivial canonical).
+\end{itemize}
+
+We should now investigate a few cases:
+\begin{question}
+    If $\kappa(X) = -\infty$, this is the uni-ruled case, so the situation is quite nice on rational curves (see Theorem~\ref{thm::rc_unirule_char} in last lecture).% when is $f: X \to B$ a Mori-Fiber-space?
+\end{question}
+
+\begin{question}
+    If $0 \leq \kappa(X) < \dim X$, then the Iitaka fibrations have non-trivial fibers, since the dimension of the base $B$ is strictly less than that of $X$. Furthermore, the fibers are Calabi-Yau, what happens in this case?
+\end{question}
+
+For the second question, we look at two examples. We will see that the fibers can have either no rational curves or infinitely many rational curves (or some other cases might occur). This makes the case here very hard to tackle!
+\begin{example}
+Let us consider:
+\begin{enumerate}
+    \item Let $A = \Cbb^2/\Lambda$ where $\Lambda$ is some lattice.\\
+    
+    \textbf{Claim: }$A$ does not have rational curves. Indeed, if $A$ does, then there is a non-constant map $\Pbb^1 \to A$, but this induces a map $\Pbb^1 \to \Cbb^2$ (by looking at the fundamental group). $\Pbb^1$ only has constant global regular functions, so the map $\Pbb^1 \to \Cbb^2$ (which is the same as choosing two global regular functions) is constant. Thus, there are no rational curves.
+
+    \item Consider a Kummer surface $S$ (it is a type of K3). $S$ is constructed as follows
+    \[S = A/\{x \to -x\}, \text{ where } A = \Cbb^2/\Lambda.\]
+    \textbf{Claim: }$S$ does have rational curves. Indeed, take the following sequence of maps
+    \[\Cbb \to \Cbb^2, z \mapsto (z, qz) \text{ where } q \in \Qbb.\]
+    Passing this through the quotient of the lattice, the  image in fact becomes compact. This produces an honest algebraic curve
+    \[\Cbb \to \Cbb^2 \to \Cbb^2/\Lambda\]
+    We claim that this is an elliptic curve. It cannot be rational from the discussion above. Uniformization implies this curve cannot have higher genus, and hence this really has to be an elliptic curve. Thus, $E \coloneqq \operatorname{Image}(\Cbb \to A)$ is an elliptic curve, and when we take the quotient by the involution.
+
+\begin{remark}
+    $E/\{x \to -x\}$ is a rational curve. This can be shown by a rational curve, 
+\end{remark}
+
+    We can do this for any choice of $q \in \Qbb$. This actually produces a \textbf{dense rational curve locus} in $S$.
+\end{enumerate}
+\end{example}
+
+By the work of a lot of people, we have the following theorem that generalizes the Kummer surface example above:
+\begin{theorem}[2010-2019]
+    A K3 surface has infinitely many rational curves.
+\end{theorem}
+
+\begin{conjecture}
+    Let $S$ be a K3 surface, the rational curves form a dense locus in $S$ with respect to the analytic topology.
+\end{conjecture}
+
+\begin{question}
+    What about the case when $\kappa(X) = \dim X$ (ie. $X$ is of general type)?
+\end{question}
+
+\begin{conjecture}
+    Let $X$ be of general type, there is a proper Zariski-closed subset of $X$ containing all rational curves. In particular, if $X$ is a surface, it has finitely many rational curves (by dimension counting).
+\end{conjecture}
+
+The case for rational curves is hard! To discuss this case further, we want to look at \textbf{entire curves}, and there is a related conjecture to the above discussion.
+
+\begin{definition}
+    An entire curve is a non-constant holomorphic map $\Cbb \to X$.
+\end{definition}
+
+
+\begin{conjecture}[Green-Griffiths-Lang]
+If $X$ is of general type, there is a proper Zariski-closed subset of $X$ containing all entire curves.
+\end{conjecture}
+
+\begin{remark}
+    Green-Griffiths stated it for complex case in a paper of 1979, and Lang did this for other characteristics in a paper of 1986. Although in this lecture, we only stick with $\Cbb$.
+\end{remark}
+
+\begin{conjecture}[Campana, 2004]
+    If $K_X = 0$, then the entire curve locus is dense in $X$.
+\end{conjecture}
+
+\begin{conjecture}[Lang, 1986]
+    $X$ is hyperbolic (ie. it has no entire curves) if and only if $X$ and all of its sub-varieties are of general type.
+\end{conjecture}
+
+To give some concrete illustrations for cases of the conjecture, let us look at hypersurfaces.
+\begin{conjecture}[Kobayashi Conjecture]
+A general hypersurface $X \subseteq \Pbb^n$, for $n \geq 3$, of degree $\geq 2n-1$ is hyperbolic.
+\end{conjecture}
+
+\begin{remark}
+    If $d \geq n+2$, $X$ is general type.
+\end{remark}
+
+Here is a related conjecture.
+\begin{conjecture}[Voisin]
+    If $X \subseteq \Pbb^n$ is a general type hypersurface, there exists $e$ s.t. $X$ has no rational curves of degree $\geq e$. Thus, the degree of rational curves in $X$ would be bounded.
+\end{conjecture}
+
+\begin{remark}
+    For $n = 2$, this is shown directly via the degree-genus-formula.
+\end{remark}
+
+\newpage
+\addcontentsline{toc}{section}{References}
+% bibliography style is set to alpha here. you can experiment with other styles
+\bibliographystyle{alpha}
+
+% this line includes all references cited in the document. 
+\bibliography{references.bib}
+
+
+
+\end{document}
